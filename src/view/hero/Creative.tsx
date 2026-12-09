@@ -80,7 +80,7 @@ const Creative = () => {
               cursorBlinkDuration={0.5}
             />
           </div>
-          <span className="font-mono text-[11px] md:text-xs uppercase tracking-[0.3em] text-white">
+          <span className="font-mono text-[11px] md:text-[15px] uppercase tracking-[0.2em] text-white font-bold">
             Portfolio {new Date().getFullYear()}
           </span>
         </div>

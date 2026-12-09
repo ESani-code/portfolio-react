@@ -35,14 +35,14 @@ export const experience: Experience[] = [
     year: "2026",
     org: "CUFS",
     role: "Graphics Designer & Motion Designer",
-    start: null,
-    end: "Jul 2026",
+    start: "Jul 2026",
+    end: null,
     summary: "Designed graphics and motion pieces for CUFS.",
   },
   {
     year: "2025",
     org: "CUCM",
-    role: "Graphics Head",
+    role: "Graphics Team Head",
     start: "Sep 2025",
     end: "Mar 2026",
     summary:

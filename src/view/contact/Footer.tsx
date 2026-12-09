@@ -40,7 +40,7 @@ const Footer = ({
   return (
     // Bottom padding keeps the wordmark clear of the floating nav bar
     // (fixed to the bottom of the screen on every breakpoint)
-    <section className="relative isolate w-full min-h-svh flex flex-col justify-between overflow-hidden px-5 md:px-10 pt-14 md:pt-20 pb-28 lg:pb-32 text-left">
+    <section className="relative isolate w-full min-h-svh flex flex-col justify-between overflow-hidden px-5 md:px-8 pt-12 pb-16 text-left">
       <FooterGlow />
 
       {/* Top row */}
@@ -128,7 +128,6 @@ const Footer = ({
           <span>
             © {new Date().getFullYear()} {credit}. All rights reserved.
           </span>
-          <span>Designed &amp; built by Emmanuel Sani</span>
         </div>
 
         <AsciiText

@@ -151,13 +151,10 @@ const ExperienceTimeline = () => {
   return (
     <section
       aria-labelledby="experience-title"
-      className="relative w-full px-4 pt-16 pb-10 text-left md:px-3 lg:pt-28"
+      className="relative w-full px-4 pt-16 pb-10 text-left md:px-3 "
     >
-      <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-center">
         <div>
-          <p className="mb-4 font-mono text-sm font-bold tracking-widest text-accent-color">
-            // Experience
-          </p>
           <h3
             id="experience-title"
             className="font-display text-[clamp(3rem,9vw,7rem)] uppercase leading-[0.9] tracking-wider"
@@ -165,12 +162,14 @@ const ExperienceTimeline = () => {
             The journey <span className="text-accent-color">so far.</span>
           </h3>
         </div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 md:text-xs">
+
+        {/* Unnecessary Details */}
+        {/* <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50 md:text-xs">
           {experience.length} roles · 2024 — Now
-        </p>
+        </p> */}
       </div>
 
-      <ol ref={listRef} className="relative mt-10 md:mt-14">
+      <ol ref={listRef} className="relative mt-10 md:mt-5">
         {/* Spine: faint track, plus an accent fill that grows on scroll */}
         <div
           aria-hidden="true"

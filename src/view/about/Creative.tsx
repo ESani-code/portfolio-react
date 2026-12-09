@@ -55,7 +55,7 @@ const Creative = () => {
         {/* RIGHT COLUMN: Typography Layout (Based on Reference Image) */}
         <div className="w-full lg:w-2/3 lg:ml-3 flex flex-col relative">
           <div className="z-50 text-accent-color font-mono text-sm mb-6 font-bold tracking-widest">
-            // About Me
+            {`A little about me :)`}
           </div>
 
           {/* Main Large Typography */}
