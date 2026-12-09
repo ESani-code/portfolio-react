@@ -1,0 +1,84 @@
+/* Infinite logo carousel (src/view/about/LogoCarousel.tsx) */
+
+.logo-carousel {
+  position: relative;
+  overflow: hidden;
+  /* Logos fade in and out at the edges instead of being cut off */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+.logo-carousel__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  /* Room for the hover scale and glow, which overflow each logo */
+  padding-block: 1.25rem;
+  animation: logo-carousel-scroll var(--logo-carousel-duration, 40s) linear
+    infinite;
+  will-change: transform;
+}
+
+.logo-carousel__item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  /* Spacing as padding (not gap) keeps both copies exactly equal width */
+  padding-inline: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.logo-carousel__logo {
+  width: auto;
+  max-width: 14rem;
+  object-fit: contain;
+  /* Resting: dimmed white so the timeline heading stays the focus */
+  opacity: 0.45;
+  user-select: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s ease;
+}
+
+/* Hover: grow slightly, turn fully white and glow (white core, red halo) */
+@media (hover: hover) {
+  .logo-carousel__logo:hover {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.55))
+      drop-shadow(
+        0 0 22px color-mix(in srgb, var(--accent-color) 55%, transparent)
+      );
+  }
+}
+
+@keyframes logo-carousel-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Reduced motion: no scrolling; show one centred, wrapping row */
+@media (prefers-reduced-motion: reduce) {
+  .logo-carousel {
+    mask-image: none;
+  }
+  .logo-carousel__track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+    animation: none;
+  }
+  .logo-carousel__item[aria-hidden="true"] {
+    display: none;
+  }
+}

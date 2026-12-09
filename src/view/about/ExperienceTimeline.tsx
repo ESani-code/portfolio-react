@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { cn } from "../../lib/utils";
 import { experience, type Experience } from "./experience";
+import LogoCarousel from "./LogoCarousel";
 
 /*
  * Experience timeline for the Creative About section.
@@ -168,6 +169,9 @@ const ExperienceTimeline = () => {
           {experience.length} roles · 2024 — Now
         </p> */}
       </div>
+
+      {/* Brands I've worked with, directly under the heading */}
+      <LogoCarousel className="mt-6 md:mt-8" />
 
       <ol ref={listRef} className="relative mt-10 md:mt-5">
         {/* Spine: faint track, plus an accent fill that grows on scroll */}
