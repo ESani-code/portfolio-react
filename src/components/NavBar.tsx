@@ -1,30 +1,28 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CreativeLeft, CreativeRight } from "../view/navbar/Creative";
 import { DeveloperLeft, DeveloperRight } from "../view/navbar/Developer";
 // import ToggleSwitch from "./ToggleSwitch";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 import NavAnimate from "./NavAnimate";
 import ToggleIcon from "./ToggleIcon";
 
 const NavBar = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  // Expand once the visitor has scrolled about one screen height down.
+  // Reads the scroll position only, so it works whatever order the lazy
+  // sections load in. The initial value covers loading mid-page (e.g. /#projects).
+  const { scrollY } = useScroll();
+  const [isExpanded, setIsExpanded] = useState(
+    () => window.scrollY > window.innerHeight,
+  );
 
-  useEffect(() => {
-    // Target the hero section to track its visibility
-    const heroElement = document.getElementById("hero");
-    if (!heroElement) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Expand the navbar when the hero section is no longer intersecting (visible)
-        setIsExpanded(!entry.isIntersecting);
-      },
-      { threshold: 0.2, rootMargin: "-80px 0px 0px 0px" },
-    );
-
-    observer.observe(heroElement);
-    return () => observer.disconnect();
-  }, []);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setIsExpanded(y > window.innerHeight);
+  });
 
   return (
     <nav className="z-999 fixed bottom-7 left-0 w-full flex justify-center items-end pointer-events-none px-4">
