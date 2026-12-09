@@ -4,9 +4,9 @@ import { creativeLinks } from "./Links";
 const Creative = () => {
   return (
     <Footer
-      eyebrow="// What's next?"
+      eyebrow="Let's collaborate"
       headline={["Let's create", "something bold."]}
-      blurb="Got a brand, campaign or event that needs visuals people remember? I'm open to freelance projects and creative collaborations, from posters to motion pieces to full video edits."
+      blurb={`Ready to bring your ideas to life? \nLet's collaborate and make something extraordinary together. Reach out and let's start the conversation.`}
       links={creativeLinks}
       wordmark="Design Labs"
       credit="Design Labs"
