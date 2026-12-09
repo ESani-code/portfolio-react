@@ -124,9 +124,7 @@ const StickerBoard = ({ className }: { className?: string }) => {
       <p
         aria-hidden="true"
         className="pointer-events-none absolute bottom-4 left-5 font-mono text-[11px] uppercase tracking-[0.25em] text-white/35"
-      >
-        <span className="text-accent-color">&gt;</span> peel · drag · throw
-      </p>
+      ></p>
 
       {ready &&
         (supportsWebGL2() ? (
