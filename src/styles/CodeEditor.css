@@ -1,0 +1,70 @@
+/* IDE-style viewer (src/components/CodeEditor.tsx) */
+
+/* Syntax colours: greys for structure, the site red for keywords, a soft
+   warm white for values, so the code reads in the site's palette */
+.code-token--keyword {
+  color: var(--accent-color);
+}
+.code-token--name {
+  color: #ffffff;
+  font-weight: 600;
+}
+.code-token--property {
+  color: rgb(255 255 255 / 0.55);
+}
+.code-token--string {
+  color: #f6c9cf;
+}
+.code-token--number {
+  color: #ff8a98;
+}
+.code-token--punct {
+  color: rgb(255 255 255 / 0.35);
+}
+.code-token--comment {
+  color: rgb(255 255 255 / 0.38);
+  font-style: italic;
+}
+.code-token--heading {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+.code-token--bullet {
+  color: var(--accent-color);
+}
+.code-token--text {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.code-token--link {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.25);
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.code-token--link:hover,
+.code-token--link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: var(--accent-color);
+}
+
+/* Lines fade up in sequence when a file opens */
+.code-editor__line {
+  animation: code-line-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+
+@keyframes code-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-editor__line {
+    animation: none;
+  }
+}

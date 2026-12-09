@@ -1,153 +1,40 @@
-import { useState } from "react";
-// import TiltedCard from "../../components/TiltedCard";
-import GlareHover from "../../components/GlareHover";
+import CodeEditor from "../../components/CodeEditor";
+import { aboutFiles } from "./aboutFiles";
 
+/**
+ * Developer About: bio, experience, education and certifications, browsed
+ * as files in an IDE-style window. Content lives in devProfile.ts.
+ */
 const Developer = () => {
-  const [activeTab, setActiveTab] = useState("education");
-  const tabs = ["education", "certifications"];
   return (
-    <section className="flex flex-col lg:flex-row gap-10 items-center lg:items-start w-full text-left p-4 sm:p-6">
-      <div className="w-full lg:w-1/3 flex justify-center">
-        <div className="relative w-full max-w-80 md:max-w-96 lg:max-w-125 aspect-4/5">
-          <GlareHover
-            glareColor="#ffffff"
-            glareOpacity={0.3}
-            glareAngle={-30}
-            glareSize={300}
-            transitionDuration={800}
-            playOnce={false}
-            width="100%"
-            height="100%"
-          >
-            <div className="w-full h-full z-10 absolute inset-0 pointer-events-none bg-linear-to-r from-transparent from-40% to-black/50 " />
-            <img
-              src="https://res.cloudinary.com/don03rsnm/image/upload/f_auto,q_auto,w_900,c_limit/v1787506329/me-pic_n6hym0.jpg"
-              alt="Personal Picture"
-              className="w-full h-full object-cover"
-            />
-          </GlareHover>
-        </div>
-      </div>
-
-      {/* RIGHT COLUMN: Bio & Tabs */}
-      <div className="w-full lg:w-2/3 flex flex-col gap-6">
+    <section
+      aria-labelledby="dev-about-title"
+      className="w-full px-4 py-10 text-left md:px-3 lg:py-16"
+    >
+      <div className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-wider mb-4">Background</h2>
-          <p className="text-lg opacity-80 leading-relaxed">
-            I'm a{" "}
-            <span className="text-accent-color font-semibold">
-              Computer Engineering
-            </span>{" "}
-            student who loves the field in the intersection between media and
-            technology. My passion lies in{" "}
-            <span className="text-accent-color font-semibold">
-              solving problems
-            </span>{" "}
-            and coming up with creative{" "}
-            <span className="text-accent-color font-semibold">
-              visual solutions
-            </span>{" "}
-            that improve awareness.
+          <p className="mb-4 font-mono text-sm font-bold tracking-widest text-accent-color">
+            // About Me
           </p>
+          <h2
+            id="dev-about-title"
+            className="font-display text-[clamp(2.75rem,8vw,6rem)] uppercase leading-[0.9] tracking-wider"
+          >
+            Behind the <span className="text-accent-color">code.</span>
+          </h2>
         </div>
-
-        {/* Tabs Navigation */}
-        <nav className="flex gap-6 border-b border-white/20 pb-2 overflow-x-auto">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`capitalize text-sm font-medium pb-2 whitespace-nowrap transition-colors ${
-                activeTab === tab
-                  ? "text-accent-color border-b-2 border-accent-color"
-                  : "opacity-60 hover:opacity-100"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </nav>
-
-        <div className="min-h-62.5">
-          {activeTab === "experience" && (
-            <ul className="flex flex-col gap-5 opacity-80">
-              <li>
-                <div className="font-bold text-accent-color">
-                  2024 - Present
-                </div>
-                <div className="font-semibold">
-                  Freelancer, Graphic Designer, Motion Graphics and Video
-                  Editing
-                </div>
-                <div className="text-sm mt-1">
-                  Worked on various graphic design and media projects.
-                </div>
-              </li>
-              <li>
-                <div className="font-bold text-accent-color">
-                  October 2024 - July 2025
-                </div>
-                <div className="font-semibold">HSL, Graphic Designer</div>
-                <div className="text-sm mt-1">
-                  Worked on various graphic design projects for the start up
-                  community.
-                </div>
-              </li>
-              <li>
-                <div className="font-bold text-accent-color">
-                  April 2024 - April 2025
-                </div>
-                <div className="font-semibold">
-                  Soundclaz, Graphics Designer
-                </div>
-                <div className="text-sm mt-1">
-                  Created custom graphics for clients and businesses, focusing
-                  on unique designs that meet their specific needs.
-                </div>
-              </li>
-            </ul>
-          )}
-
-          {activeTab === "education" && (
-            <ul className="flex flex-col gap-4 opacity-80">
-              <li>
-                <div className="font-bold text-accent-color">2022 - 2027</div>
-                <div className="font-semibold">Computer Engineering</div>
-                <div className="text-sm">Covenant University, Ota</div>
-              </li>
-            </ul>
-          )}
-
-          {activeTab === "certifications" && (
-            <ul className="flex flex-col gap-4 opacity-80">
-              <li>
-                <div className="font-bold text-accent-color">June 2024</div>
-                <div className="font-semibold">
-                  Autodesk Certified Professional: AutoCAD
-                </div>
-              </li>
-              <li>
-                <div className="font-bold text-accent-color">June 2024</div>
-                <div className="font-semibold">
-                  Engineering Drawing with Fusion 360 - Autodesk
-                </div>
-              </li>
-              <li>
-                <div className="font-bold text-accent-color">June 2024</div>
-                <div className="font-semibold">
-                  CCNA: Introduction to Networks - Cisco
-                </div>
-              </li>
-              <li>
-                <div className="font-bold text-accent-color">February 2024</div>
-                <div className="font-semibold">
-                  Prompt Engineering (LLM) - OBTranslate
-                </div>
-              </li>
-            </ul>
-          )}
-        </div>
+        <p className="max-w-xs font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-white/50">
+          Open a file to read about my experience, education &amp;
+          certifications.
+        </p>
       </div>
+
+      <CodeEditor
+        files={aboutFiles}
+        title="~/emmanuel-sani/about"
+        folder="about"
+        className="w-full"
+      />
     </section>
   );
 };

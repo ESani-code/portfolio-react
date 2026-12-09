@@ -1,0 +1,67 @@
+/* ESP32-CAM project visual (src/view/worktwo/CameraVisual.tsx) */
+
+/* Faint OLED pixel rows */
+.camera-visual__oled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.35) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.camera-visual__caption {
+  text-shadow: 0 0 6px rgb(207 232 255 / 0.45);
+}
+
+.camera-visual__blink {
+  animation: camera-blink 1.2s steps(1) infinite;
+}
+
+@keyframes camera-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A red highlight travels along the pipeline, one step at a time */
+.camera-visual__step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent-color);
+  opacity: 0;
+  animation: camera-step 5s linear infinite;
+  animation-delay: calc(var(--step) * 1s);
+}
+.camera-visual__step {
+  isolation: isolate;
+}
+
+@keyframes camera-step {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  4%,
+  16% {
+    opacity: 0.9;
+  }
+}
+
+.camera-visual[data-paused="true"] *,
+.camera-visual[data-paused="true"] *::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-visual__blink,
+  .camera-visual__step::before {
+    animation: none;
+  }
+}
