@@ -3,6 +3,7 @@ import BrowserFrame from "../../components/BrowserFrame";
 import { cn } from "../../lib/utils";
 import CameraVisual from "./CameraVisual";
 import ProjectLinks from "./ProjectLinks";
+import TechStack from "./TechStack";
 import type { FeaturedProject as Project } from "./devProjects";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -40,8 +41,9 @@ const ProjectMedia = ({ project }: { project: Project }) => {
 };
 
 /**
- * One case study: media on one side, the write-up on the other, swapping
- * sides on every row from lg up. Phones and tablets stack media first.
+ * One case study as a bordered card: media on one side, the write-up on
+ * the other, swapping sides on every card from lg up. Phones and tablets
+ * stack media first. Links sit top right; the stack shows as logos.
  */
 const FeaturedProject = ({ project, index }: FeaturedProjectProps) => {
   const flipped = index % 2 === 1;
@@ -51,22 +53,30 @@ const FeaturedProject = ({ project, index }: FeaturedProjectProps) => {
     <motion.article
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, ease: EASE }}
       aria-labelledby={`project-${index}`}
-      className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+      className="grid items-center gap-8 rounded-2xl border border-white/10 bg-white/[0.015] p-4 transition-colors duration-500 hover:border-accent-color/40 md:p-8 lg:grid-cols-12 lg:gap-12"
     >
       <div className={cn("lg:col-span-7", flipped && "lg:order-2")}>
         <ProjectMedia project={project} />
       </div>
 
-      <div className={cn("lg:col-span-5", flipped && "lg:order-1")}>
-        <p className="mb-3 flex flex-wrap items-center gap-x-3 font-mono text-[11px] uppercase tracking-[0.25em] text-white/45">
-          <span className="text-accent-color">{number}</span>
-          <span>{project.context}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.year}</span>
-        </p>
+      <div
+        className={cn(
+          "px-1 pb-2 md:px-0 md:pb-0 lg:col-span-5",
+          flipped && "lg:order-1",
+        )}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <p className="mb-3 flex flex-wrap items-center gap-x-3 font-mono text-[11px] uppercase tracking-[0.25em] text-white/45">
+            <span className="text-accent-color">{number}</span>
+            <span>{project.context}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.year}</span>
+          </p>
+          <ProjectLinks links={project.links} title={project.title} />
+        </div>
         <h3
           id={`project-${index}`}
           className="font-display text-[clamp(2.25rem,5vw,3.75rem)] uppercase leading-[0.9] tracking-wider"
@@ -92,19 +102,8 @@ const FeaturedProject = ({ project, index }: FeaturedProjectProps) => {
           ))}
         </ul>
 
-        <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/65"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-
         <div className="mt-7">
-          <ProjectLinks links={project.links} title={project.title} />
+          <TechStack stack={project.stack} />
         </div>
       </div>
     </motion.article>

@@ -4,11 +4,11 @@ import taskManager from "../../assets/projects/task-manager.webp";
 import taskManagerSmall from "../../assets/projects/task-manager-800.webp";
 import weather from "../../assets/projects/weather-tracking.webp";
 import weatherSmall from "../../assets/projects/weather-tracking-800.webp";
+import type { Tech } from "./techIcons";
 
 /**
- * Developer projects: the single source for the Developer Projects section.
- * `featuredProjects` are told as case studies; `archiveProjects` sit in
- * the compact index below them. Newest / strongest first.
+ * Developer projects: the single source for the Developer Projects section,
+ * told as case studies. Strongest first.
  */
 
 export type ProjectLinks = {
@@ -39,17 +39,10 @@ export type FeaturedProject = {
   year: string;
   summary: string;
   highlights: string[];
-  stack: string[];
+  /** Keys into the tech registry, which supplies each logo. */
+  stack: Tech[];
   links: ProjectLinks;
   media: ImageMedia | VisualMedia;
-};
-
-export type ArchiveProject = {
-  title: string;
-  year: string;
-  description: string;
-  stack: string[];
-  links: ProjectLinks;
 };
 
 const GITHUB = "https://github.com/ESani-code";
@@ -67,14 +60,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Caching, background refetching and loading states handled by TanStack Query.",
       "Interactive MapLibre map with weather overlay layers as a second way to pick a location.",
     ],
-    stack: [
-      "React 19",
-      "TypeScript",
-      "TanStack Query",
-      "Zod",
-      "MapLibre",
-      "Tailwind CSS",
-    ],
+    stack: ["react", "typescript", "tanstack", "zod", "maplibre", "tailwind"],
     links: {
       live: "https://weather-tracking-demo.vercel.app",
       code: `${GITHUB}/Weather-Tracking`,
@@ -100,14 +86,7 @@ export const featuredProjects: FeaturedProject[] = [
       "One Zustand store as the single source of truth, persisted so the board survives a reload.",
       "Create, edit inline or in a modal, delete, and filter by status.",
     ],
-    stack: [
-      "React",
-      "TypeScript",
-      "dnd-kit",
-      "Zustand",
-      "shadcn/ui",
-      "Tailwind CSS",
-    ],
+    stack: ["react", "typescript", "dndkit", "zustand", "shadcn", "tailwind"],
     links: { code: `${GITHUB}/Task-Manager` },
     media: {
       kind: "image",
@@ -130,13 +109,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Synced scrolling between the editor and preview panes.",
       "Live word and character counts, copy in three formats, and .md import / export.",
     ],
-    stack: [
-      "React",
-      "TypeScript",
-      "react-markdown",
-      "remark-gfm",
-      "Tailwind CSS",
-    ],
+    stack: ["react", "typescript", "markdown", "tailwind", "vite"],
     links: { code: `${GITHUB}/Markdown-Previewer` },
     media: {
       kind: "image",
@@ -160,80 +133,15 @@ export const featuredProjects: FeaturedProject[] = [
       "Each capture and its caption is sent to a Telegram bot, building a timestamped archive with no database.",
     ],
     stack: [
-      "C++",
-      "ESP32-CAM",
-      "Node.js",
-      "Express",
-      "OpenRouter",
-      "Telegram Bot API",
+      "cpp",
+      "espressif",
+      "arduino",
+      "nodejs",
+      "express",
+      "openrouter",
+      "telegram",
     ],
     links: {},
     media: { kind: "camera" },
-  },
-];
-
-export const archiveProjects: ArchiveProject[] = [
-  {
-    title: "Climezy",
-    year: "2026",
-    description:
-      "Multi-city weather dashboard with local-time cards, a sortable table and favourites.",
-    stack: ["React", "TypeScript", "TanStack Query"],
-    links: { live: "https://climezy.vercel.app", code: `${GITHUB}/climezy` },
-  },
-  {
-    title: "Binge",
-    year: "2026",
-    description:
-      "Movie and TV browser: trending titles, search, details, cast and a watchlist.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "TMDB API"],
-    links: { code: `${GITHUB}/Binge` },
-  },
-  {
-    title: "Web to Figma Converter",
-    year: "2026",
-    description:
-      "Turns a live web page into editable Figma layers through a Puppeteer backend.",
-    stack: ["React", "Express", "Puppeteer"],
-    links: {},
-  },
-  {
-    title: "Hand Tracking",
-    year: "2026",
-    description:
-      "Real-time hand landmark tracking from the webcam, in the browser.",
-    stack: ["React", "TypeScript", "MediaPipe"],
-    links: {},
-  },
-  {
-    title: "Password Encryptor",
-    year: "2026",
-    description: "Encrypts and decrypts text with AES, entirely client-side.",
-    stack: ["React", "TypeScript", "crypto-js"],
-    links: {},
-  },
-  {
-    title: "Modern Landing Page",
-    year: "2026",
-    description:
-      "Responsive product landing page with pricing, testimonials and dark / light themes.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    links: {},
-  },
-  {
-    title: "Apple Product Page",
-    year: "2026",
-    description:
-      "Apple-style product page with an interactive 3D model viewer and scroll animations.",
-    stack: ["React Three Fiber", "GSAP", "Zustand"],
-    links: { code: `${GITHUB}/GSAP_Webpage_Tutorial` },
-  },
-  {
-    title: "This Portfolio",
-    year: "2026",
-    description:
-      "Dual-mode portfolio with canvas and WebGL effects, tuned for every device.",
-    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
-    links: { code: `${GITHUB}/portfolio-react` },
   },
 ];

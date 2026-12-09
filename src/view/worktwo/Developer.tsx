@@ -1,16 +1,15 @@
 import FeaturedProject from "./FeaturedProject";
-import ProjectArchive from "./ProjectArchive";
 import { featuredProjects } from "./devProjects";
 
 /**
- * Developer projects: featured case studies, then a compact archive.
+ * Developer projects: one case-study card per highlighted project.
  * Content lives in devProjects.ts.
  */
 const Developer = () => {
   return (
     <section
       aria-labelledby="dev-projects-title"
-      className="w-full px-4 py-16 text-left md:px-3 lg:py-24"
+      className="w-full px-5 py-16 text-left md:px-8 lg:py-24"
     >
       <div className="mb-12 flex flex-col gap-3 md:mb-16 md:flex-row md:items-end md:justify-between">
         <div>
@@ -25,19 +24,15 @@ const Developer = () => {
           </h2>
         </div>
         <p className="max-w-xs font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-white/50">
-          A few case studies, then everything else I've shipped or tinkered
-          with.
+          A closer look at the problems, the decisions and the stack behind each
+          build.
         </p>
       </div>
 
-      <div className="flex flex-col gap-20 md:gap-28">
+      <div className="flex flex-col gap-10 md:gap-16">
         {featuredProjects.map((project, i) => (
           <FeaturedProject key={project.title} project={project} index={i} />
         ))}
-      </div>
-
-      <div className="mt-24 md:mt-32">
-        <ProjectArchive />
       </div>
     </section>
   );
