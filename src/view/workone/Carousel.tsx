@@ -52,8 +52,7 @@ const Carousel = ({ children }: CarouselProps) => {
               <div key={index} className="w-full shrink-0">
                 {/* Load the current and neighbouring slides ahead of time, so
                     an image never downloads & decodes mid-slide */}
-                {isValidElement(item) &&
-                Math.abs(index - currentIndex) <= 1
+                {isValidElement(item) && Math.abs(index - currentIndex) <= 1
                   ? cloneElement(item as ReactElement<{ loading?: string }>, {
                       loading: "eager",
                     })
