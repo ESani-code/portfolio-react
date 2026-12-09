@@ -74,7 +74,7 @@ const TimelineEntry = ({ item, side }: EntryProps) => {
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-[13px] hidden h-px w-10 bg-accent-color/40 md:block",
+          "absolute top-3.25 hidden h-px w-10 bg-accent-color/40 md:block",
           onLeft ? "right-1/2 mr-3" : "left-1/2 ml-3",
         )}
       />

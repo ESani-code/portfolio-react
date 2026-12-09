@@ -28,8 +28,8 @@ export const Bento = () => {
     >
       <div className="flex flex-col md:flex-row items-end justify-between ">
         <div className="flex flex-col my-6 md:my-12 w-full items-start justify-start gap-4">
-          <div className="flex flex-col md:flex-row gap-2 items-center md:items-end w-full justify-between ">
-            <div className="w-full items-center ">
+          <div className="flex flex-col md:flex-row gap-2 items-center w-full justify-between ">
+            <div className="w-full items-start ">
               <h2 className="relative text-4xl sm:text-5xl mx-2 md:mx-0 mb-2 md:mb-0 lg:text-5xl max-w-xl text-center md:text-left leading-[1.1em] text-accent-color font-black">
                 Motion Designs
               </h2>
@@ -45,19 +45,8 @@ export const Bento = () => {
               </h2>
             </div>
 
-            <p className="max-w-sm text-center mt-4 md:mt-0 md:text-right font-semibold text-md text-neutral/50">
-              From Keyframes to Visuals, Wireframes to meshes From Keyframes to
-              Visuals, Wireframes to meshes From Keyframes to Visuals,
-              Wireframes to meshes
-            </p>
-          </div>
-
-          <div className="w-full flex flex-row flex-wrap text-accent gap-x-6 gap-y-2 items-center md:items-start justify-center md:pl-0">
-            <p className="text-white/80 whitespace-nowrap font-medium">
-              +1,000 Downloads
-            </p>
-            <p className="text-white/80 whitespace-nowrap font-medium">
-              Rated 5/5 by 100 Founders
+            <p className="max-w-sm text-center uppercase mt-4 md:mt-0 md:text-right font-semibold text-4xl text-neutral/50">
+              View my Collection
             </p>
           </div>
         </div>

@@ -36,7 +36,7 @@ const Creative = () => {
       </div>
 
       {/* Soft fade behind the bottom corners keeps the text legible without hiding the artwork */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-1/2 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-5 h-1/2 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
 
       {/* Bottom corners */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-left flex flex-col gap-5 md:flex-row md:items-end md:justify-between px-6 lg:px-8 pb-28 lg:pb-10">

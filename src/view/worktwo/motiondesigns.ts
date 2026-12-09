@@ -18,8 +18,8 @@ const href = "/works?filter=motion";
 
 export const motionDesigns: motionDesigType[] = [
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "Monalisa Reveal",
+    tools: "After Effects, Premiere Pro, Photoshop",
     href: href,
     colSpan: "1",
     rowSpan: "2",
@@ -29,8 +29,8 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Monalisa Illustration",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "DevSpace Intro Video",
+    tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "1",
     rowSpan: "1",
@@ -40,8 +40,8 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Devspace",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "Pinterest Motion Ad",
+    tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "1",
     rowSpan: "1",
@@ -51,8 +51,8 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Pinterest Work",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "Gemini Motion Ad",
+    tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "1",
     rowSpan: "1",
@@ -62,8 +62,8 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Gemini Personal Project",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "CUFS Conference Ad",
+    tools: "After Effects, Premiere Pro, Photoshop",
     href: href,
     colSpan: "1",
     rowSpan: "2",
@@ -73,8 +73,8 @@ export const motionDesigns: motionDesigType[] = [
     alt: "CUFS Conference",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "Chowcheck Intro Video",
+    tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "2",
     rowSpan: "1",
@@ -84,19 +84,19 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Chowcheck Intro Video",
   },
   {
-    title: "First Work",
-    tools: "Blender, After Effects",
+    title: "VROX Business Ad",
+    tools: "Blender, After Effects, Premiere Pro",
     href: href,
     colSpan: "2",
     rowSpan: "1",
     hoverRotate: "rotate-3",
     thumbnail:
-      "https://res.cloudinary.com/don03rsnm/image/upload/v1790212537/vlcsnap-2026-09-24-02h15m31s975_eaezok.jpg",
-    alt: "Pinterest Work",
+      "https://res.cloudinary.com/don03rsnm/image/upload/v1796826480/vlcsnap-2026-12-09-15h27m37s412_igtgcb.jpg",
+    alt: "VROX Business Ad",
   },
   {
     title: "View more",
-    tools: "Moreeee",
+    tools: "There's More to See :)",
     href: "/works",
     colSpan: "1",
     rowSpan: "1",
