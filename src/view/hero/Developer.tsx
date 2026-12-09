@@ -1,68 +1,78 @@
-import MagicRings from "../../components/MagicRings";
-import BlurText from "../../components/ui/BlurText";
-import TextType from "../../components/ui/TextType";
+import { useRef } from "react";
+import { useInView } from "framer-motion";
+import AsciiField from "../../components/AsciiField";
+import GlassOrbs from "../../components/GlassOrbs";
+import BreathingText from "../../components/ui/BreathingText";
 import ContactBar from "./ContactBar";
+import Portrait from "./Portrait";
+import {
+  codeSnippets,
+  developerName,
+  developerRoles,
+  heroOrbs,
+} from "./developerContent";
+import "../../styles/DeveloperHero.css";
 
+/**
+ * Developer hero. Layers, back to front:
+ * 1. AsciiField: animated code/character grid filling the section
+ * 2. Vignette: darkens the edges so the centre reads first
+ * 3. GlassOrbs: blurred glass spheres for depth
+ * 4. Content: floating monochrome head, breathing name, roles
+ * The ContactBar (logo & socials) sits on top, as in the Creative hero.
+ */
 const Developer = () => {
-  return (
-    <section className="relative w-full min-h-screen flex flex-col justify-center items-center overflow-hidden">
-      <ContactBar />
-      <div className="absolute inset-0 w-full h-full z-0">
-        <MagicRings
-          color="#ff4747"
-          colorTwo="#394cff"
-          ringCount={10}
-          speed={2}
-          attenuation={24.5}
-          lineThickness={2}
-          baseRadius={0.2}
-          radiusStep={0.1}
-          scaleRate={0.08}
-          opacity={0.3}
-          blur={2}
-          noiseAmount={0.5}
-          rotation={0}
-          ringGap={1.4}
-          fadeIn={0.95}
-          fadeOut={0.5}
-          followMouse={false}
-          mouseInfluence={0.05}
-          hoverScale={1.1}
-          parallax={0.01}
-          clickBurst
-        />
-      </div>
+  const ref = useRef<HTMLElement>(null);
+  // Pause every CSS animation in the hero while it is off screen
+  const onScreen = useInView(ref);
 
-      <div className="relative z-10 flex flex-col items-center justify-center pointer-events-none">
-        <BlurText
-          text="Developer Mode"
-          delay={300}
-          animateBy="letters"
-          direction="top"
-          // onAnimationComplete={handleAnimationComplete}
-          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-6 font-bold text-accent-color text-center justify-center"
-        />
-        <div className="text-2xl md:text-3xl lg:text-4xl font-medium">
-          I am a
-          <TextType
-            text={[
-              " Front-end Developer",
-              " Graphic Designer",
-              " Motion Designer",
-              " Media Enthusiast",
-            ]}
-            typingSpeed={50}
-            pauseDuration={2400}
-            showCursor
-            cursorCharacter="|"
-            deletingSpeed={50}
-            // variableSpeedEnabled={false}
-            // variableSpeedMin={60}
-            // variableSpeedMax={80}
-            cursorBlinkDuration={0.5}
-            className="text-accent-color"
-          />
-        </div>
+  return (
+    <section
+      ref={ref}
+      data-paused={!onScreen}
+      className="relative isolate flex min-h-svh w-full flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-32 lg:pt-24 lg:pb-36"
+    >
+      <ContactBar />
+
+      <AsciiField
+        snippets={codeSnippets}
+        className="absolute inset-0 -z-10 text-white animate-in fade-in duration-1000"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_70%_at_50%_45%,transparent_35%,var(--primary-bg)_100%)]"
+      />
+      <GlassOrbs orbs={heroOrbs} className="-z-10" />
+
+      <div className="flex flex-col items-center text-center">
+        {/* Scales with width on phones and with height on laptops */}
+        <Portrait className="w-[min(78vw,24rem)] md:w-[min(58vw,28rem)] lg:w-[min(30rem,56svh)]" />
+
+        <h1 className="-mt-[clamp(2.5rem,6vw,5rem)] font-display text-[clamp(3.2rem,11vw,9.5rem)] uppercase leading-[0.9] tracking-wide text-accent-color">
+          <BreathingText text={developerName} />
+        </h1>
+
+        <p className="mt-5 flex max-w-xl lg:max-w-none flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.25em] text-white/85 md:text-sm">
+          <span className="text-accent-color" aria-hidden="true">
+            &gt;
+          </span>
+          {developerRoles.map((role, i) => (
+            <span key={role} className="flex items-center gap-x-3">
+              {i > 0 && (
+                <span className="text-accent-color" aria-hidden="true">
+                  /
+                </span>
+              )}
+              {role}
+            </span>
+          ))}
+          <span
+            className="dev-caret -ml-1 text-accent-color"
+            aria-hidden="true"
+          >
+            _
+          </span>
+        </p>
       </div>
     </section>
   );

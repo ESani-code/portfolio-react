@@ -89,6 +89,16 @@ const BlurText: React.FC<BlurTextProps> = ({
   const fromSnapshot = animationFrom ?? defaultFrom;
   const toSnapshots = animationTo ?? defaultTo;
 
+  const animateKeyframes = useMemo(
+    () => buildKeyframes(fromSnapshot, toSnapshots),
+    [fromSnapshot, toSnapshots],
+  );
+
+  // will-change keeps every segment on its own GPU layer. Needed while the
+  // blur animates, but on large display text the layers cost memory and
+  // compositing on every frame afterwards, so release them once done.
+  const [settled, setSettled] = useState(false);
+
   const stepCount = toSnapshots.length + 1;
   const totalDuration = stepDuration * (stepCount - 1);
   const times = Array.from({ length: stepCount }, (_, i) =>
@@ -102,8 +112,6 @@ const BlurText: React.FC<BlurTextProps> = ({
       style={{ display: "flex", flexWrap: "wrap" }}
     >
       {elements.map((segment, index) => {
-        const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
-
         const spanTransition: Transition = {
           duration: totalDuration,
           times,
@@ -118,11 +126,16 @@ const BlurText: React.FC<BlurTextProps> = ({
             animate={inView ? animateKeyframes : fromSnapshot}
             transition={spanTransition}
             onAnimationComplete={
-              index === elements.length - 1 ? onAnimationComplete : undefined
+              index === elements.length - 1
+                ? () => {
+                    if (inView) setSettled(true);
+                    onAnimationComplete?.();
+                  }
+                : undefined
             }
             style={{
               display: "inline-block",
-              willChange: "transform, filter, opacity",
+              willChange: settled ? "auto" : "transform, filter, opacity",
             }}
           >
             {segment === " " ? "\u00A0" : segment}

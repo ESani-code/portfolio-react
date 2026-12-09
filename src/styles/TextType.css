@@ -7,6 +7,19 @@
   margin-left: 0.25rem;
   display: inline-block;
   opacity: 1;
+  animation: text-type-blink var(--text-type-blink, 0.5s) ease-in-out infinite
+    alternate;
+  /* Run the blink on the compositor, off the main thread */
+  will-change: opacity;
+}
+
+@keyframes text-type-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .text-type__cursor--hidden {

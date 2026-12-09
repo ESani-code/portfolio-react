@@ -14,27 +14,40 @@ type Theme = "creative" | "developer";
 
 type ThemeContextType = {
   theme: Theme;
+  /** The mode being switched to while a transition is running. */
+  nextTheme: Theme;
   isTransitioning: boolean;
   toggleTheme: () => void;
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+/** Matches CURTAIN_COVER_MS in components/BlockCurtain: swap only once the screen is covered. */
+const SWAP_DELAY_MS = 850;
+/** How long the curtain holds after the swap so the label can finish animating. */
+const HOLD_MS = 900;
+
 const ThemeProvider = ({ children }: Props) => {
   const [theme, setTheme] = useState<Theme>("creative");
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [nextTheme, setNextTheme] = useState<Theme>("developer");
 
   const toggleTheme = () => {
+    // Ignore repeat clicks while a switch is already in progress
+    if (isTransitioning) return;
+    setNextTheme(theme === "creative" ? "developer" : "creative");
     setIsTransitioning(true);
 
     setTimeout(() => {
       setTheme((prev) => (prev === "creative" ? "developer" : "creative"));
+      // Jump back to the top so the new mode starts at its hero
+      window.scrollTo({ top: 0, behavior: "instant" });
 
-      // Keep the curtain down for a brief moment to simulate loading, then lift it
+      // Keep the curtain down while the new mode mounts, then lift it
       setTimeout(() => {
         setIsTransitioning(false);
-      }, 1300);
-    }, 500);
+      }, HOLD_MS);
+    }, SWAP_DELAY_MS);
   };
 
   useEffect(() => {
@@ -49,7 +62,9 @@ const ThemeProvider = ({ children }: Props) => {
   }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, isTransitioning, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, nextTheme, isTransitioning, toggleTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );

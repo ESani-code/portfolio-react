@@ -1,0 +1,55 @@
+/* Developer hero: see view/hero/Developer.tsx & view/hero/Portrait.tsx */
+
+/* Gentle float for the head (compositor-only transform) */
+.dev-portrait {
+  animation: dev-portrait-float 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Shoulders dissolve into the background so the head floats */
+.dev-portrait__fade {
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 92%);
+}
+
+.dev-portrait__scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.28) 2px 3px
+  );
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+
+/* Blinking terminal caret after the roles */
+.dev-caret {
+  animation: dev-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes dev-portrait-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes dev-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-paused="true"] .dev-portrait,
+[data-paused="true"] .dev-caret {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-portrait,
+  .dev-caret {
+    animation: none;
+  }
+}

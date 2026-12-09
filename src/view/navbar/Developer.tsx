@@ -1,11 +1,13 @@
+import { developerNavLinks } from "./links";
+
+// Desktop navbar splits the links either side of the mode toggle
+const left = developerNavLinks.slice(0, 2);
+const right = developerNavLinks.slice(2);
+
 export const DeveloperLeft = () => {
-  const links = [
-    { href: "#about", label: "About" },
-    { href: "#tech-stack", label: "Tech Stack" },
-  ];
   return (
     <div className="flex items-center gap-3">
-      {links.map((link) => (
+      {left.map((link) => (
         <a key={link.href} href={link.href} className="links">
           {link.label}
         </a>
@@ -15,13 +17,9 @@ export const DeveloperLeft = () => {
 };
 
 export const DeveloperRight = () => {
-  const links = [
-    { href: "#projects", label: "Projects" },
-    { href: "#contact", label: "Contact" },
-  ];
   return (
     <div className="flex items-center gap-3">
-      {links.map((link) => (
+      {right.map((link) => (
         <a key={link.href} href={link.href} className="links">
           {link.label}
         </a>

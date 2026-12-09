@@ -1,0 +1,65 @@
+/* Breathing text: see components/ui/BreathingText.tsx */
+
+.breathing-text {
+  display: inline-block;
+}
+
+/* Words wrap as whole units; the gap stands in for the space character */
+.breathing-text__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.breathing-text__word + .breathing-text__word {
+  margin-left: 0.25em;
+}
+
+/* Entrance: each letter rises in once */
+.breathing-text__in {
+  display: inline-block;
+  animation: breathing-text-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Breath: a short jump, then rest for the remainder of the period */
+.breathing-text__char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: breathing-text-wave var(--breath-period, 3.2s) ease-in-out
+    infinite;
+  will-change: transform;
+}
+
+@keyframes breathing-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes breathing-text-wave {
+  0%,
+  28%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  10% {
+    transform: translateY(-0.07em) scale(1.03, 1.05);
+  }
+  18% {
+    transform: translateY(0.01em) scale(1.01, 0.99);
+  }
+}
+
+[data-paused="true"] .breathing-text__char {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing-text__in,
+  .breathing-text__char {
+    animation: none;
+  }
+}

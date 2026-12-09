@@ -1,15 +1,20 @@
+/** Grid cells a card spans on tablet/desktop (3-column grid). */
+export type BentoSpan = "1" | "2";
+export type BentoRotate = "-rotate-3" | "rotate-3";
+
 type motionDesigType = {
   title: string;
   tools: string;
   href: string;
-  colSpan: string;
-  rowSpan: string;
-  hoverRotate: string;
+  colSpan: BentoSpan;
+  rowSpan: BentoSpan;
+  hoverRotate: BentoRotate;
   thumbnail?: string;
   alt?: string;
 };
 
-const href = "/motion-designs";
+// Every card opens the works archive, pre-filtered to motion design
+const href = "/works?filter=motion";
 
 export const motionDesigns: motionDesigType[] = [
   {
@@ -92,7 +97,7 @@ export const motionDesigns: motionDesigType[] = [
   {
     title: "View more",
     tools: "Moreeee",
-    href: href,
+    href: "/works",
     colSpan: "1",
     rowSpan: "1",
     hoverRotate: "rotate-3",

@@ -6,9 +6,9 @@ const Developer = () => {
   const [activeTab, setActiveTab] = useState("education");
   const tabs = ["education", "certifications"];
   return (
-    <section className="flex flex-col md:flex-row gap-10 items-start w-full text-left p-6">
-      <div className="w-full md:w-1/3 flex justify-center">
-        <div style={{ height: "500px", position: "relative" }}>
+    <section className="flex flex-col lg:flex-row gap-10 items-center lg:items-start w-full text-left p-4 sm:p-6">
+      <div className="w-full lg:w-1/3 flex justify-center">
+        <div className="relative w-full max-w-80 md:max-w-96 lg:max-w-125 aspect-4/5">
           <GlareHover
             glareColor="#ffffff"
             glareOpacity={0.3}
@@ -16,20 +16,23 @@ const Developer = () => {
             glareSize={300}
             transitionDuration={800}
             playOnce={false}
+            width="100%"
+            height="100%"
           >
             <div className="w-full h-full z-10 absolute inset-0 pointer-events-none bg-linear-to-r from-transparent from-40% to-black/50 " />
             <img
-              src="https://res.cloudinary.com/don03rsnm/image/upload/v1787506329/me-pic_n6hym0.jpg"
+              src="https://res.cloudinary.com/don03rsnm/image/upload/f_auto,q_auto,w_900,c_limit/v1787506329/me-pic_n6hym0.jpg"
               alt="Personal Picture"
+              className="w-full h-full object-cover"
             />
           </GlareHover>
         </div>
       </div>
 
       {/* RIGHT COLUMN: Bio & Tabs */}
-      <div className="w-full md:w-2/3 flex flex-col gap-6">
+      <div className="w-full lg:w-2/3 flex flex-col gap-6">
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Background</h2>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-wider mb-4">Background</h2>
           <p className="text-lg opacity-80 leading-relaxed">
             I'm a{" "}
             <span className="text-accent-color font-semibold">

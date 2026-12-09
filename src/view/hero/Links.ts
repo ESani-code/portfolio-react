@@ -7,7 +7,7 @@ export const creativeLinks = [
   { link: "https://www.behance.net/emmanuelsani1", icon: "bi-behance" },
   {
     link: "https://contra.com/emmanuel_sani_zlypbv64/work?r=emmanuel_sani_zlypbv64",
-    icon: "bi-c-circle-fill",
+    icon: "bi-contra",
   },
 ];
 
@@ -23,6 +23,6 @@ export const developerLinks = [
 
   {
     link: "https://contra.com/emmanuel_sani_zlypbv64/work?r=emmanuel_sani_zlypbv64",
-    icon: "bi-c-circle-fill",
+    icon: "bi-contra",
   },
 ];

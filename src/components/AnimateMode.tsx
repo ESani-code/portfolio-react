@@ -19,9 +19,13 @@ export const AnimatedMode = ({
       <motion.div
         key={theme}
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, x: -20 }}
-        transition={{ duration: 1.6, ease: "easeInOut" }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          // Short enough to finish behind the mode-switch curtain
+          transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+        }}
+        exit={{ opacity: 0, transition: { duration: 0.2 } }}
         className={`${className} w-full`}
       >
         {theme === "developer" ? developer : creative}

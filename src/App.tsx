@@ -1,65 +1,47 @@
-// import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import ClickSpark from "./components/ClickSpark";
 import { Skeleton } from "./components/ui/skeleton";
-// import Hero from "./components/sections/Hero";
-
 import Preloader from "./components/Preloader";
-// import NavBar from "./components/NavBar";
 import Transistion from "./components/Transistion";
+import PageTransitionProvider from "./context/TransitionContext";
+import Home from "./pages/Home";
 
-const Hero = lazy(() => import("./components/sections/Hero"));
-const NavBar = lazy(() => import("./components/NavBar"));
-const About = lazy(() => import("./components/sections/About"));
-const WorkOne = lazy(() => import("./components/sections/WorkOne"));
-const WorkTwo = lazy(() => import("./components/sections/WorkTwo"));
-const Contact = lazy(() => import("./components/sections/Contact"));
+// The works archive is its own chunk: only downloaded when visited
+const Works = lazy(() => import("./pages/Works"));
 
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 const App = () => {
   return (
-    <>
-      {/* <BrowserRouter> */}
-
-      <ClickSpark
-        sparkColor="#ff2020"
-        sparkSize={5}
-        sparkRadius={30}
-        sparkCount={9}
-        duration={400}
-      >
-        <section className="flex flex-col -mt-3 gap-y-3">
+    <BrowserRouter>
+      <PageTransitionProvider>
+        <ClickSpark
+          sparkColor="#ff2020"
+          sparkSize={5}
+          sparkRadius={30}
+          sparkCount={9}
+          duration={400}
+        >
           <Preloader />
           <Transistion />
 
-          <div className="hidden lg:block">
-            <Suspense fallback={<Skeleton className="h-full w-full" />}>
-              <NavBar />
-            </Suspense>
-          </div>
-
-          <Suspense fallback={<Skeleton className="h-full w-full" />}>
-            <Hero />
-          </Suspense>
-          <Suspense fallback={<Skeleton className="h-full w-full" />}>
-            <About />
-          </Suspense>
-          <Suspense fallback={<Skeleton className="h-full w-full" />}>
-            <WorkOne />
-          </Suspense>
-          <Suspense fallback={<Skeleton className="h-full w-full" />}>
-            <WorkTwo />
-          </Suspense>
-          <Suspense fallback={<Skeleton className="h-full w-full" />}>
-            <Contact />
-          </Suspense>
-        </section>
-      </ClickSpark>
-
-      {/* </BrowserRouter> */}
-    </>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/works"
+              element={
+                <Suspense fallback={<Skeleton className="h-screen w-full" />}>
+                  <Works />
+                </Suspense>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ClickSpark>
+      </PageTransitionProvider>
+    </BrowserRouter>
   );
 };
 

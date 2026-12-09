@@ -1,4 +1,10 @@
-import { useState, Children } from "react";
+import {
+  useState,
+  Children,
+  cloneElement,
+  isValidElement,
+  type ReactElement,
+} from "react";
 
 type CarouselProps = {
   children: React.ReactNode;
@@ -44,7 +50,14 @@ const Carousel = ({ children }: CarouselProps) => {
           >
             {items.map((item, index) => (
               <div key={index} className="w-full shrink-0">
-                {item}
+                {/* Load the current and neighbouring slides ahead of time, so
+                    an image never downloads & decodes mid-slide */}
+                {isValidElement(item) &&
+                Math.abs(index - currentIndex) <= 1
+                  ? cloneElement(item as ReactElement<{ loading?: string }>, {
+                      loading: "eager",
+                    })
+                  : item}
               </div>
             ))}
           </div>

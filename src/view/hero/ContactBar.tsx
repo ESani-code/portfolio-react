@@ -17,7 +17,7 @@ const ContactBar = () => {
           <a className="pointer-events-none" href="/#">
             <img
               className="h-16 md:h-18 lg:h-22 w-auto"
-              src="https://res.cloudinary.com/don03rsnm/image/upload/v1788169036/fsdgArtboard_1_copy_2_8x_q6zsw7.png"
+              src="https://res.cloudinary.com/don03rsnm/image/upload/f_auto,q_auto,w_400,c_limit/v1788169036/fsdgArtboard_1_copy_2_8x_q6zsw7.png"
               alt="Logo PNG"
             />
           </a>
@@ -27,6 +27,7 @@ const ContactBar = () => {
       <div className="flex items-center md:items-end pointer-events-auto">
         {links.map(({ link, icon }) => (
           <Magnetic
+            key={link}
             magneticDistance={120}
             strength={0.2}
             stiffness={80}
@@ -34,7 +35,7 @@ const ContactBar = () => {
           >
             <a className="px-10 xs:px-8 pl-0 lg:px-0 lg:pl-12" href={link}>
               <i
-                className={`bi text-3xl md:text-3xl lg:text-4xl ${icon} hover:text-accent-color transistion-all duration-200 ease-in-out`}
+                className={`bi text-3xl md:text-3xl lg:text-4xl ${icon} hover:text-accent-color transition-colors duration-200 ease-in-out`}
               />
             </a>
           </Magnetic>

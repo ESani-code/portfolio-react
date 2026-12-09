@@ -4,6 +4,7 @@ import { useInView } from "framer-motion";
 import { graphics } from "./GraphicWorks";
 import Carousel from "./Carousel";
 import DesktopCarousel from "./DesktopCarousel";
+import { cloudinary } from "../../lib/utils";
 
 const Creative = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -27,7 +28,14 @@ const Creative = () => {
       <div className="max-xl p-4 block overflow-hidden lg:hidden">
         <Carousel>
           {graphics.map((link) => (
-            <img key={link} src={link} className="w-full max-w-lg" />
+            <img
+              key={link}
+              src={cloudinary(link, "f_auto,q_auto,w_800,c_limit")}
+              alt="Graphic design work"
+              loading="lazy"
+              decoding="async"
+              className="w-full max-w-lg"
+            />
           ))}
         </Carousel>
       </div>

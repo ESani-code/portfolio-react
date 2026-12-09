@@ -1,0 +1,64 @@
+/* Glass orb: see components/GlassOrbs.tsx */
+
+.glass-orb {
+  position: absolute;
+  aspect-ratio: 1;
+  /* Centre the orb on its x / y */
+  translate: -50% -50%;
+  animation: glass-orb-drift 9s ease-in-out infinite alternate;
+  /* Own layer: the drift then never repaints what is underneath */
+  will-change: transform;
+}
+
+.glass-orb__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    /* Specular highlight, top-left */
+    radial-gradient(
+      circle at 32% 26%,
+      rgb(255 255 255 / 0.55) 0%,
+      rgb(255 255 255 / 0.14) 12%,
+      transparent 28%
+    ),
+    /* Soft reflected light, bottom-right */
+    radial-gradient(
+      circle at 70% 78%,
+      rgb(255 255 255 / 0.12) 0%,
+      transparent 30%
+    ),
+    /* Glass body: clear in the middle, denser towards the rim */
+    radial-gradient(
+      circle closest-side,
+      color-mix(in oklab, var(--orb-color) 14%, transparent) 0%,
+      color-mix(in oklab, var(--orb-color) 30%, transparent) 60%,
+      color-mix(in oklab, var(--orb-color) 70%, transparent) 88%,
+      color-mix(in oklab, var(--orb-color) 20%, transparent) 97%,
+      transparent 100%
+    );
+  box-shadow:
+    /* Outer glow */
+    0 0 60px 6px color-mix(in oklab, var(--orb-color) 35%, transparent),
+    /* Inner rim light */
+    inset 0 0 24px color-mix(in oklab, var(--orb-color) 45%, transparent);
+}
+
+@keyframes glass-orb-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--orb-dx), var(--orb-dy), 0);
+  }
+}
+
+[data-paused="true"] .glass-orb {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-orb {
+    animation: none;
+  }
+}

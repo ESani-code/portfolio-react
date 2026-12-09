@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type CSSProperties,
   type ElementType,
   useEffect,
   useRef,
@@ -8,7 +9,6 @@ import {
   useMemo,
   useCallback,
 } from "react";
-import { gsap } from "gsap";
 import "../../styles/TextType.css";
 
 interface TextTypeProps {
@@ -58,7 +58,6 @@ const TextType = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(!startOnVisible);
-  const cursorRef = useRef<HTMLSpanElement>(null);
   const containerRef = useRef<HTMLElement>(null);
 
   const textArray = useMemo(
@@ -95,18 +94,6 @@ const TextType = ({
     return () => observer.disconnect();
   }, [startOnVisible]);
 
-  useEffect(() => {
-    if (showCursor && cursorRef.current) {
-      gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
-        opacity: 0,
-        duration: cursorBlinkDuration,
-        repeat: -1,
-        yoyo: true,
-        ease: "power2.inOut",
-      });
-    }
-  }, [showCursor, cursorBlinkDuration]);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -195,8 +182,12 @@ const TextType = ({
     >
       <span className="text-type__content">{displayedText}</span>
       {showCursor && (
+        // Blink is a CSS animation (compositor thread). The previous GSAP tween
+        // rewrote inline styles every frame and was never cleaned up.
         <span
-          ref={cursorRef}
+          style={
+            { "--text-type-blink": `${cursorBlinkDuration}s` } as CSSProperties
+          }
           className={`text-type__cursor ${cursorClassName} ${shouldHideCursor ? "text-type__cursor--hidden" : ""}`}
         >
           {cursorCharacter}

@@ -1,12 +1,13 @@
-export const CreativeLeft = () => {
-  const links = [
-    { href: "#about", label: "About" },
-    { href: "#graphics", label: "Graphics" },
-  ];
+import { creativeNavLinks } from "./links";
 
+// Desktop navbar splits the links either side of the mode toggle
+const left = creativeNavLinks.slice(0, 2);
+const right = creativeNavLinks.slice(2);
+
+export const CreativeLeft = () => {
   return (
     <div className="flex items-center gap-3">
-      {links.map(({ href, label }) => (
+      {left.map(({ href, label }) => (
         <a key={href} href={href} className="links">
           {label}
         </a>
@@ -16,14 +17,9 @@ export const CreativeLeft = () => {
 };
 
 export const CreativeRight = () => {
-  const links = [
-    { href: "#motion-designs", label: "Motion Designs" },
-    { href: "#contact", label: "Contact" },
-  ];
-
   return (
     <div className="flex items-center gap-3">
-      {links.map(({ href, label }) => (
+      {right.map(({ href, label }) => (
         <a key={href} href={href} className="links">
           {label}
         </a>
