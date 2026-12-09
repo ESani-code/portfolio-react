@@ -49,18 +49,18 @@ const GITHUB = "https://github.com/ESani-code";
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    title: "Weather Tracking",
+    title: "Weather Tracker",
     context: "Genitoom · Internship",
     year: "2026",
     summary:
       "A type-safe weather dashboard: search any city or click the map for current conditions, a 24-hour outlook, a 7-day forecast and a full air-quality breakdown.",
     highlights: [
-      "Geocoding, forecast and air-quality APIs chained into one pipeline, with forecast and air quality fetched in parallel.",
-      "Every API response validated at runtime with Zod, so a changed payload shows an error state instead of wrong data.",
-      "Caching, background refetching and loading states handled by TanStack Query.",
-      "Interactive MapLibre map with weather overlay layers as a second way to pick a location.",
+      // "Geocoding, forecast and air-quality APIs chained into one pipeline, with forecast and air quality fetched in parallel.",
+      // "Every API response validated at runtime with Zod, so a changed payload shows an error state instead of wrong data.",
+      // "Caching, background refetching and loading states handled by TanStack Query.",
+      // "Interactive MapLibre map with weather overlay layers as a second way to pick a location.",
     ],
-    stack: ["react", "typescript", "tanstack", "zod", "maplibre", "tailwind"],
+    stack: ["react", "typescript", "tailwind", "tanstack"],
     links: {
       live: "https://weather-tracking-demo.vercel.app",
       code: `${GITHUB}/Weather-Tracking`,
@@ -86,7 +86,7 @@ export const featuredProjects: FeaturedProject[] = [
       "One Zustand store as the single source of truth, persisted so the board survives a reload.",
       "Create, edit inline or in a modal, delete, and filter by status.",
     ],
-    stack: ["react", "typescript", "dndkit", "zustand", "shadcn", "tailwind"],
+    stack: ["react", "typescript", "tailwind"],
     links: { code: `${GITHUB}/Task-Manager` },
     media: {
       kind: "image",
@@ -105,11 +105,11 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       "A minimal, dark editor with a live preview: write Markdown on the left and see it rendered on the right as you type.",
     highlights: [
-      "GitHub-flavoured Markdown and inline HTML through a remark / rehype pipeline.",
-      "Synced scrolling between the editor and preview panes.",
-      "Live word and character counts, copy in three formats, and .md import / export.",
+      // "GitHub-flavoured Markdown and inline HTML through a remark / rehype pipeline.",
+      // "Synced scrolling between the editor and preview panes.",
+      // "Live word and character counts, copy in three formats, and .md import / export.",
     ],
-    stack: ["react", "typescript", "markdown", "tailwind", "vite"],
+    stack: ["react", "typescript", "tailwind"],
     links: { code: `${GITHUB}/Markdown-Previewer` },
     media: {
       kind: "image",
@@ -128,19 +128,10 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       "A pocket camera that describes what it sees: press the button and an AI caption of the scene appears on its OLED screen, while the photo is archived to Telegram.",
     highlights: [
-      "Camera driver, button, buzzer and SH1106 OLED firmware on the ESP32-CAM, with long captions word-wrapped and paged on the display.",
       "A Node.js / Express relay keeps every API key off the device and forwards images to a vision model through OpenRouter.",
       "Each capture and its caption is sent to a Telegram bot, building a timestamped archive with no database.",
     ],
-    stack: [
-      "cpp",
-      "espressif",
-      "arduino",
-      "nodejs",
-      "express",
-      "openrouter",
-      "telegram",
-    ],
+    stack: ["cpp", "espressif", "arduino", "telegram"],
     links: {},
     media: { kind: "camera" },
   },
