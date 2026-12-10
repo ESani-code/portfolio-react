@@ -33,7 +33,11 @@ const ContactBar = () => {
             stiffness={80}
             damping={8}
           >
-            <a className="px-10 xs:px-8 pl-0 lg:px-0 lg:pl-12" href={link}>
+            <a
+              className="px-10 xs:px-8 pl-0 lg:px-0 lg:pl-12"
+              target="_blank"
+              href={link}
+            >
               <i
                 className={`bi text-3xl md:text-3xl lg:text-4xl ${icon} hover:text-accent-color transition-colors duration-200 ease-in-out`}
               />

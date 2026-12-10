@@ -102,7 +102,7 @@ const Footer = ({ eyebrow, headline, blurb, links, wordmark }: FooterProps) => {
                   {/* Hover fill rises from the bottom */}
                   <span className="absolute inset-0 translate-y-full bg-accent-color transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0" />
                   <span className="relative flex items-center gap-4">
-                    <i className={`bi ${icon} text-xl md:text-2xl`} />
+                    <i className={`bi ${icon} text-xl md:text-3xl`} />
                     <span className="font-display uppercase tracking-wide text-3xl md:text-5xl leading-none">
                       {label}
                     </span>
