@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import ClickSpark from "./components/ClickSpark";
 import { Skeleton } from "./components/ui/skeleton";
-import Preloader from "./components/Preloader";
+import Preloader from "./components/preloader/Preloader";
 import Transistion from "./components/Transistion";
 import PageTransitionProvider from "./context/TransitionContext";
 import Home from "./pages/Home";

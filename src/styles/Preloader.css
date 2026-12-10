@@ -1,0 +1,200 @@
+/*
+ * Preloader (src/components/preloader)
+ *
+ * Every piece animates only transform and opacity with CSS keyframes, so
+ * the browser can run it on the compositor. Timings come from custom
+ * properties set per piece (see timeline.ts):
+ *   --delay  start time    --dur  duration    --drop  fall distance
+ */
+
+.pl-anim {
+  animation-delay: var(--delay, 0s);
+  animation-duration: var(--dur, 0.6s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Banks slide in from their side of the screen */
+.pl-slide-left {
+  animation-name: pl-slide-left;
+}
+.pl-slide-right {
+  animation-name: pl-slide-right;
+}
+@keyframes pl-slide-left {
+  from {
+    transform: translateX(-100cqw);
+  }
+}
+@keyframes pl-slide-right {
+  from {
+    transform: translateX(100cqw);
+  }
+}
+
+/* Waterline draws out from the centre */
+.pl-grow-x {
+  animation-name: pl-grow-x;
+}
+@keyframes pl-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* A run of bricks drops into its course and settles */
+.pl-brick {
+  transform-origin: 50% 100%;
+  animation-name: pl-brick;
+}
+@keyframes pl-brick {
+  from {
+    opacity: 0;
+    transform: translateY(var(--drop)) scaleY(0.6);
+  }
+}
+
+/* Deck slices and cables are lowered into place */
+.pl-drop {
+  animation-name: pl-drop;
+}
+@keyframes pl-drop {
+  from {
+    transform: translateY(var(--drop));
+  }
+}
+.pl-drop > svg {
+  animation: pl-fade-in 0.15s var(--delay) both;
+}
+
+/* A crane cable appears, holds, then lets go */
+.pl-flash {
+  animation-name: pl-flash;
+  animation-timing-function: linear;
+}
+@keyframes pl-flash {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Posts and icons pop up with a little overshoot */
+.pl-pop {
+  transform-origin: 50% 93%;
+  animation-name: pl-pop;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pl-pop {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.pl-rise {
+  animation-name: pl-rise;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.6);
+  }
+}
+
+.pl-pulse {
+  animation-name: pl-pulse;
+  animation-timing-function: ease-out;
+  animation-fill-mode: none;
+}
+@keyframes pl-pulse {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* Headline letters slide out from the centre as they appear */
+.pl-letter {
+  animation-name: pl-letter;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pl-letter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+/* The headline breathes while it's on screen */
+.pl-breathe {
+  animation: pl-breathe 1.8s ease-in-out infinite;
+}
+@keyframes pl-breathe {
+  50% {
+    transform: scale(1.045);
+    opacity: 0.82;
+  }
+}
+
+/* Fades */
+.pl-fade-in {
+  animation-name: pl-fade-in;
+}
+@keyframes pl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.pl-out {
+  animation-name: pl-out;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+@keyframes pl-out {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+/* Ripples drift along the water and fade in and out */
+.preloader-ripple {
+  animation: preloader-ripple 4s ease-in-out infinite;
+}
+@keyframes preloader-ripple {
+  0%,
+  100% {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(24px);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: keep the same timing, but only fade */
+@media (prefers-reduced-motion: reduce) {
+  .pl-anim {
+    animation-name: pl-fade-in;
+  }
+  .pl-anim.pl-out {
+    animation-name: pl-fade-out;
+  }
+  .pl-pulse,
+  .pl-breathe,
+  .preloader-ripple {
+    animation: none;
+  }
+  @keyframes pl-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
