@@ -91,7 +91,7 @@ export const viewBoxOf = ({ x, y, width, height }: Box) =>
 export const unitsToCqh = (units: number) =>
   `${(units / VIEWBOX.height) * 100}cqh`;
 
-const BRICK = { width: 20, height: 7.8, gap: 2 };
+const BRICK = { width: 14, height: 5.2, gap: 1.6 };
 const BRICK_SPAN = { from: 130, to: 1070 };
 
 /**
@@ -126,7 +126,7 @@ export const BRICK_TILE = {
  * layers low.) `order` (0 to 1) is course-major, so the piers rise evenly,
  * bottom course first.
  */
-const BRICKS_PER_RUN = 3;
+const BRICKS_PER_RUN = 4;
 export const BRICK_RUNS = (() => {
   const courses = Math.round((WATER_Y - DECK_LINE) / BRICK.height);
   const runWidth = BRICK.width * BRICKS_PER_RUN;
