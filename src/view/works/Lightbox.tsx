@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { cloudinary } from "../../lib/utils";
+import VideoPlayer from "./VideoPlayer";
 import { categoryLabel, type Work } from "./works";
 
 type LightboxProps = {
@@ -92,13 +93,7 @@ const Lightbox = ({ items, index, onClose, onChange }: LightboxProps) => {
             className="flex max-h-full max-w-full items-center justify-center touch-pan-y"
           >
             {work.kind === "video" ? (
-              <video
-                src={cloudinary(work.src, "q_auto,f_auto")}
-                className="max-h-[72svh] max-w-full rounded-sm"
-                controls
-                autoPlay
-                playsInline
-              />
+              <VideoPlayer src={work.src} title={work.title} />
             ) : (
               <img
                 src={cloudinary(work.src, "f_auto,q_auto,w_1800,c_limit")}
@@ -135,9 +130,32 @@ const Lightbox = ({ items, index, onClose, onChange }: LightboxProps) => {
         </button>
       </div>
 
-      <p className="md:hidden pb-6 text-center font-mono text-[11px] text-white/50">
-        swipe to browse · tap outside to close
-      </p>
+      {/* Phones: swipe on images, or these buttons (a video's own controls
+          take its drags, so it can't be swiped) */}
+      <div
+        className="md:hidden flex items-center justify-between gap-4 px-5 pb-6"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          aria-label="Previous work"
+          onClick={() => go(-1)}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 active:bg-accent-color active:border-accent-color"
+        >
+          <i className="bi bi-arrow-left" />
+        </button>
+        <p className="text-center font-mono text-[11px] text-white/50">
+          {work.kind === "video" ? "tap outside to close" : "swipe to browse · tap outside to close"}
+        </p>
+        <button
+          type="button"
+          aria-label="Next work"
+          onClick={() => go(1)}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 active:bg-accent-color active:border-accent-color"
+        >
+          <i className="bi bi-arrow-right" />
+        </button>
+      </div>
     </motion.div>
   );
 };

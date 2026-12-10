@@ -9,7 +9,7 @@ type WorkCardProps = {
 };
 
 /**
- * Gallery tile. Images load compressed & lazily; videos show a still frame and
+ * Gallery tile, filling the box its grid gives it. Images load compressed & lazily; videos show a still frame and
  * only download a small preview while hovered (desktop). On touch devices the
  * video plays in the lightbox instead, keeping phones light.
  */
@@ -32,7 +32,7 @@ const WorkCard = ({ work, index, onOpen }: WorkCardProps) => {
       onClick={onOpen}
       onPointerEnter={startPreview}
       onPointerLeave={() => setPreviewing(false)}
-      className="group relative block w-full overflow-hidden rounded-sm bg-secondary-bg text-left focus-visible:outline-2 focus-visible:outline-accent-color"
+      className="group relative block size-full overflow-hidden rounded-sm bg-secondary-bg text-left focus-visible:outline-2 focus-visible:outline-accent-color"
       aria-label={`Open ${work.title}`}
     >
       <img
@@ -41,8 +41,8 @@ const WorkCard = ({ work, index, onOpen }: WorkCardProps) => {
         loading={index < 6 ? "eager" : "lazy"}
         decoding="async"
         onLoad={() => setLoaded(true)}
-        className={`w-full h-auto block transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.04] ${
-          loaded ? "opacity-100" : "opacity-0 min-h-60"
+        className={`absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.04] ${
+          loaded ? "opacity-100" : "opacity-0"
         }`}
       />
 

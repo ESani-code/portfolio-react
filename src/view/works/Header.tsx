@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import TransitionLink from "../../components/TransitionLink";
-import { categoryLabel, works, type WorkCategory } from "./works";
+import ScrollCue from "./ScrollCue";
+import { sections, works } from "./works";
 
 const LOGO =
   "https://res.cloudinary.com/don03rsnm/image/upload/f_auto,q_auto,w_200/v1788169036/fsdgArtboard_1_copy_2_8x_q6zsw7.png";
@@ -8,11 +9,6 @@ const LOGO =
 /** Delay so the title reveal starts as the page-transition curtain opens. */
 const REVEAL_DELAY = 0.55;
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-const counts = works.reduce<Record<WorkCategory, number>>(
-  (acc, w) => ({ ...acc, [w.category]: acc[w.category] + 1 }),
-  { graphics: 0, motion: 0, video: 0 },
-);
 
 const Line = ({ children, i }: { children: React.ReactNode; i: number }) => (
   <span className="block overflow-hidden">
@@ -74,25 +70,11 @@ const Header = () => {
             transition={{ delay: REVEAL_DELAY + 0.35, duration: 0.7, ease: EASE }}
             className="max-w-md text-sm md:text-base leading-relaxed font-light"
           >
-            Graphic design, motion design and video editing: a running archive
-            of visuals made for brands, events, start-ups and communities.
+            Graphic design and motion design: a running archive of visuals
+            made for brands, events, start-ups and communities.
           </motion.p>
 
-          <motion.ul
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: REVEAL_DELAY + 0.45, duration: 0.7, ease: EASE }}
-            className="flex gap-6 md:gap-10 text-[11px] md:text-xs font-medium uppercase tracking-widest"
-          >
-            {(Object.keys(counts) as WorkCategory[]).map((c) => (
-              <li key={c} className="flex flex-col">
-                <span className="font-display text-5xl md:text-7xl text-accent-color leading-none">
-                  {String(counts[c]).padStart(2, "0")}
-                </span>
-                <span className="mt-2 text-white/70">{categoryLabel[c]}</span>
-              </li>
-            ))}
-          </motion.ul>
+          <ScrollCue target={sections[0].anchor} delay={REVEAL_DELAY + 0.45} />
         </div>
       </div>
     </header>
