@@ -1,0 +1,33 @@
+/* Mode switch: the coin toss between creative and developer mode */
+
+/* The CSS coin's 3D space (the WebGL coin doesn't use these) */
+.mode-coin-stage {
+  perspective: 1000px;
+}
+.mode-coin-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.mode-coin-3d > * {
+  transform-style: preserve-3d;
+}
+.mode-coin-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* The dashed orbit turns slowly round the coin */
+.mode-coin-orbit {
+  animation: mode-orbit 14s linear infinite;
+}
+@keyframes mode-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-coin-orbit {
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { switchTimings } from "../components/modeswitch/timeline";
 
 type Props = {
   children: ReactNode;
@@ -22,11 +23,6 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-/** Matches CURTAIN_COVER_MS in components/BlockCurtain: swap only once the screen is covered. */
-const SWAP_DELAY_MS = 850;
-/** How long the curtain holds after the swap so the label can finish animating. */
-const HOLD_MS = 900;
-
 const ThemeProvider = ({ children }: Props) => {
   const [theme, setTheme] = useState<Theme>("creative");
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -37,17 +33,20 @@ const ThemeProvider = ({ children }: Props) => {
     if (isTransitioning) return;
     setNextTheme(theme === "creative" ? "developer" : "creative");
     setIsTransitioning(true);
+    // The coin toss (components/modeswitch) sets the pace: swap once it has
+    // landed with the screen covered, then let the panel lift
+    const { swapMs, endMs } = switchTimings();
 
     setTimeout(() => {
       setTheme((prev) => (prev === "creative" ? "developer" : "creative"));
       // Jump back to the top so the new mode starts at its hero
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      // Keep the curtain down while the new mode mounts, then lift it
+      // Keep the screen covered while the new mode mounts, then lift it
       setTimeout(() => {
         setIsTransitioning(false);
-      }, HOLD_MS);
-    }, SWAP_DELAY_MS);
+      }, endMs - swapMs);
+    }, swapMs);
   };
 
   useEffect(() => {
