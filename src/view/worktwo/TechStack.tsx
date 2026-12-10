@@ -28,13 +28,13 @@ const TechStack = ({ stack }: TechStackProps) => (
         <li
           key={key}
           tabIndex={0}
-          className="group/tech relative grid size-10 place-items-center rounded-lg border border-white/10 text-accent-color outline-none transition-colors duration-300 hover:border-accent-color/60 hover:bg-accent-color/10 focus-visible:border-accent-color"
+          className="group/tech relative grid size-10 place-items-center rounded-md border border-white/10 text-accent-color outline-none transition-colors duration-300 hover:border-accent-color/60 hover:bg-accent-color/10 focus-visible:border-accent-color"
         >
           <SimpleIcon icon={tech.icon} className="size-5" />
           <span className="sr-only">{tech.name}</span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-white px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-black opacity-0 transition duration-200 group-hover/tech:translate-y-0 group-hover/tech:opacity-100 group-focus-visible/tech:translate-y-0 group-focus-visible/tech:opacity-100"
+            className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-sm bg-white px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-black opacity-0 transition duration-200 group-hover/tech:translate-y-0 group-hover/tech:opacity-100 group-focus-visible/tech:translate-y-0 group-focus-visible/tech:opacity-100"
           >
             {tech.name}
           </span>

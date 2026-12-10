@@ -1,11 +1,14 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { Skeleton } from "../components/ui/skeleton";
+
 import ErrorBoundary from "../components/ErrorBoundary";
+import NavBar from "../components/NavBar";
+import MobileNav from "../components/MobileNav";
 
 const Hero = lazy(() => import("../components/sections/Hero"));
-const NavBar = lazy(() => import("../components/NavBar"));
-const MobileNav = lazy(() => import("../components/MobileNav"));
+// const NavBar = lazy(() => import("../components/NavBar"));
+// const MobileNav = lazy(() => import("../components/MobileNav"));
 const About = lazy(() => import("../components/sections/About"));
 const WorkOne = lazy(() => import("../components/sections/WorkOne"));
 const WorkTwo = lazy(() => import("../components/sections/WorkTwo"));
@@ -17,6 +20,7 @@ const Contact = lazy(() => import("../components/sections/Contact"));
  */
 const useScrollToHash = () => {
   const { hash } = useLocation();
+  const arrived = useRef(false);
 
   useEffect(() => {
     if (!hash) return;
@@ -27,10 +31,21 @@ const useScrollToHash = () => {
     const tryScroll = () => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "instant", block: "start" });
+        // el.scrollIntoView({ behavior: "instant", block: "start" });
+        // return;
+
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        el.scrollIntoView({
+          behavior: !arrived.current ? "instant" : reduce ? "auto" : "smooth",
+          block: "start",
+        });
+        arrived.current = true;
         return;
       }
-      if (performance.now() < giveUpAt) frame = requestAnimationFrame(tryScroll);
+      if (performance.now() < giveUpAt)
+        frame = requestAnimationFrame(tryScroll);
     };
     frame = requestAnimationFrame(tryScroll);
     return () => cancelAnimationFrame(frame);

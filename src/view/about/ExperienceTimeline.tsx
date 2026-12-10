@@ -160,7 +160,7 @@ const ExperienceTimeline = () => {
             id="experience-title"
             className="font-display text-[clamp(3rem,9vw,7rem)] uppercase leading-[0.9] tracking-wider"
           >
-            The journey <span className="text-accent-color">so far.</span>
+            The journey <span className="text-accent-color">so far</span>
           </h3>
         </div>
 

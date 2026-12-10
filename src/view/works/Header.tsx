@@ -29,7 +29,11 @@ const Header = () => {
       {/* Top bar */}
       <div className="flex items-center justify-between">
         <TransitionLink to="/" label="HOME" aria-label="Back to home">
-          <img src={LOGO} alt="Design Labs logo" className="h-12 md:h-16 w-auto" />
+          <img
+            src={LOGO}
+            alt="Design Labs logo"
+            className="h-12 md:h-16 w-auto"
+          />
         </TransitionLink>
 
         <TransitionLink
@@ -43,14 +47,14 @@ const Header = () => {
       </div>
 
       {/* Title block */}
-      <div className="min-h-[60svh] md:min-h-[70svh] flex flex-col justify-end pb-10 md:pb-14">
+      <div className="min-h-[60svh] md:min-h-[70svh] flex flex-col justify-end pb-10">
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: REVEAL_DELAY, duration: 0.6 }}
-          className="font-mono text-accent-color text-xs md:text-sm font-bold tracking-widest mb-6"
+          className="font-mono text-accent-color text-xs md:text-sm font-bold tracking-widest"
         >
-          // The Archive — {works.length} projects
+          The Archive — {works.length} Projects
         </motion.p>
 
         <h1 className="font-black uppercase leading-[0.9] text-[clamp(6rem,24vw,22rem)]">
@@ -63,19 +67,7 @@ const Header = () => {
           </Line>
         </h1>
 
-        <div className="mt-8 md:mt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 0.8, y: 0 }}
-            transition={{ delay: REVEAL_DELAY + 0.35, duration: 0.7, ease: EASE }}
-            className="max-w-md text-sm md:text-base leading-relaxed font-light"
-          >
-            Graphic design and motion design: a running archive of visuals
-            made for brands, events, start-ups and communities.
-          </motion.p>
-
-          <ScrollCue target={sections[0].anchor} delay={REVEAL_DELAY + 0.45} />
-        </div>
+        <ScrollCue target={sections[0].anchor} delay={REVEAL_DELAY + 0.45} />
       </div>
     </header>
   );

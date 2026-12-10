@@ -57,9 +57,11 @@ const WorkSection = ({ section, works, number, onOpen }: WorkSectionProps) => {
           </span>
           {section.label}
         </h2>
-        <p className="shrink-0 font-mono text-xs uppercase tracking-widest text-white/60">
+
+        {/* Number of works in the section is displayed in the header, but it is currently commented out. If you want to display the number of pieces, you can uncomment the following code: */}
+        {/* <p className="shrink-0 font-mono text-xs uppercase tracking-widest text-white/60">
           {String(works.length).padStart(2, "0")} pieces
-        </p>
+        </p> */}
       </div>
 
       <Suspense fallback={<GridSkeleton count={works.length} />}>

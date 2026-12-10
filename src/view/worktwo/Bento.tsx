@@ -46,7 +46,7 @@ export const Bento = () => {
             </div>
 
             <p className="max-w-sm text-center uppercase mt-4 md:mt-0 md:text-right font-semibold text-4xl text-neutral/50">
-              View my Collection
+              View the Collection
             </p>
           </div>
         </div>

@@ -40,7 +40,7 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Devspace",
   },
   {
-    title: "Pinterest Motion Ad",
+    title: "Pinterest Ad",
     tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "1",
@@ -51,7 +51,7 @@ export const motionDesigns: motionDesigType[] = [
     alt: "Pinterest Work",
   },
   {
-    title: "Gemini Motion Ad",
+    title: "Gemini Ad",
     tools: "After Effects, Premiere Pro",
     href: href,
     colSpan: "1",

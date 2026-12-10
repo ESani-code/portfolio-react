@@ -142,8 +142,9 @@
   --color-border-color: var(--border-color);
 
   --font-product-sans: "Product Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Brunson", "Arial Narrow", "Product Sans", ui-sans-serif,
-    system-ui, sans-serif;
+  --font-display:
+    "Brunson", "Arial Narrow", "Product Sans", ui-sans-serif, system-ui,
+    sans-serif;
 }
 
 ::selection {
@@ -276,7 +277,7 @@ body {
   }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+    @apply scroll-smooth;
   }
   /* Headings use the blocky display face for a cohesive look */
   h1,
