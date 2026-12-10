@@ -33,8 +33,9 @@ const ThemeProvider = ({ children }: Props) => {
     if (isTransitioning) return;
     setNextTheme(theme === "creative" ? "developer" : "creative");
     setIsTransitioning(true);
-    // The coin toss (components/modeswitch) sets the pace: swap once it has
-    // landed with the screen covered, then let the panel lift
+    // The coin toss (components/modeswitch) sets the pace: swap as soon as
+    // the screen is covered, so the new mode settles behind the toss, then
+    // let the panel lift
     const { swapMs, endMs } = switchTimings();
 
     setTimeout(() => {

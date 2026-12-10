@@ -3,9 +3,11 @@
  * pressed. ThemeContext reads SWAP and END from here, so the content swap
  * always happens while the screen is covered.
  *
- * The theme is swapped only after the coin has landed: re-rendering the
- * whole site is the heaviest moment of the switch, and doing it while the
- * coin is still could stall nothing that moves.
+ * The theme is swapped as soon as the screen is covered, so the new mode
+ * mounts and plays its entrance behind the coin toss, and is settled by
+ * the time the panel lifts. Re-rendering the whole site is the heaviest
+ * moment of the switch, so it happens while the coin is still resting,
+ * just before the toss.
  */
 export const TIMELINE = {
   /** Panel slides up over the page. */
@@ -13,13 +15,13 @@ export const TIMELINE = {
   /** Coin pops in, resting on the current mode's face. */
   appear: { start: 0.2, duration: 0.35 },
   /** Tossed: rises toward the viewer, spinning. */
-  toss: { start: 0.55, duration: 0.95 },
+  toss: { start: 0.7, duration: 0.9 },
   /** Lands and wobbles flat. */
-  settle: { start: 1.5, duration: 0.35 },
+  settle: { start: 1.6, duration: 0.35 },
   /** The destination's name decodes under the coin. */
-  label: { start: 1.5, duration: 0.6 },
-  /** Content swaps underneath. */
-  swap: 1.9,
+  label: { start: 1.6, duration: 0.6 },
+  /** Content swaps underneath, the moment the screen is covered. */
+  swap: 0.55,
   /** Panel lifts off the new mode. */
   lift: { start: 2.35, duration: 0.5 },
 } as const;
