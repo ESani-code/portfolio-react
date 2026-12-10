@@ -12,7 +12,7 @@ type FooterProps = {
   links: ContactLink[];
   /** Giant word set across the bottom of the footer. */
   wordmark: string;
-  credit: string;
+  credit?: string;
 };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -29,14 +29,7 @@ const lineVariants: Variants = {
 };
 
 /** Full-screen footer layout shared by the Creative and Developer modes. */
-const Footer = ({
-  eyebrow,
-  headline,
-  blurb,
-  links,
-  wordmark,
-  credit,
-}: FooterProps) => {
+const Footer = ({ eyebrow, headline, blurb, links, wordmark }: FooterProps) => {
   return (
     // Bottom padding keeps the wordmark clear of the floating nav bar
     // (fixed to the bottom of the screen on every breakpoint)
@@ -126,7 +119,7 @@ const Footer = ({
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 font-mono text-[10px] md:text-xs uppercase tracking-widest text-white/50">
           <span>
-            © {new Date().getFullYear()} {credit}. All rights reserved.
+            {`© ${new Date().getFullYear()}, Created by yours truly :)`}
           </span>
         </div>
 
