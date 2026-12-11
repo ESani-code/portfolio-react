@@ -9,7 +9,7 @@ const Developer = () => {
   return (
     <section
       aria-labelledby="dev-projects-title"
-      className="w-full px-5 py-16 md:px-8"
+      className="w-full px-5 py-8 md:px-8"
     >
       <div className="mb-12 flex flex-col gap-3 md:mb-16 md:flex-row md:items-center text-center md:justify-center">
         <div>

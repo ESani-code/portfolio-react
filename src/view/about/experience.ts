@@ -21,7 +21,7 @@ export const experience: Experience[] = [
     start: "Sep 2026",
     end: null,
     summary:
-      "Helping lead the CUCM team and its creative direction, after serving as Graphics Head.",
+      "Leading the CUCM team and its creative direction, after serving as Graphics Head.",
   },
   {
     year: "2026",
@@ -29,7 +29,7 @@ export const experience: Experience[] = [
     role: "Designer",
     start: "Jun 2026",
     end: null,
-    summary: "Designing visuals for the Monirates brand.",
+    summary: "Developing visuals & design solutions for the Fintech brand.",
   },
   {
     year: "2026",
@@ -63,7 +63,7 @@ export const experience: Experience[] = [
     start: "2024",
     end: null,
     summary:
-      "Working on graphic design, motion and video projects for clients.",
+      "Working on graphic design and motion design projects for clients.",
   },
   {
     year: "2024",

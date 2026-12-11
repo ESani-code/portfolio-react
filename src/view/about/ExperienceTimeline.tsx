@@ -152,13 +152,13 @@ const ExperienceTimeline = () => {
   return (
     <section
       aria-labelledby="experience-title"
-      className="relative w-full px-4 pt-16 pb-10 text-left md:px-3 "
+      className="relative w-full px-4 pt-8 lg:pt-16 pb-10 text-left md:px-3 "
     >
       <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-center">
         <div>
           <h3
             id="experience-title"
-            className="font-display text-[clamp(3rem,9vw,7rem)] uppercase leading-[0.9] tracking-wider"
+            className="font-display text-[clamp(3rem,9vw,7rem)] text-center uppercase leading-[0.9] tracking-wider"
           >
             The journey <span className="text-accent-color">so far</span>
           </h3>

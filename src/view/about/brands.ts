@@ -6,7 +6,7 @@ import lightmedia from "../../logos/lightmedia.svg";
 import monirates from "../../logos/monirates.svg";
 import soundclaz from "../../logos/soundclaz.svg";
 import tedxCuClub from "../../logos/tedx-cu-club.svg";
-import upskillLabs from "../../logos/upskill-labs.svg";
+import HSL from "../../logos/HSL.svg";
 import vrox from "../../logos/vrox.svg";
 
 /**
@@ -29,7 +29,7 @@ export const brands: Brand[] = [
   { name: "Soundclaz", logo: soundclaz },
   { name: "DevSpace", logo: devspace, wide: true },
   { name: "VROX", logo: vrox, wide: true },
-  { name: "Upskill Labs", logo: upskillLabs },
+  { name: "HSL", logo: HSL },
   { name: "ChowCheck", logo: chowcheck, wide: true },
   { name: "Echo", logo: echo, wide: true },
 ];

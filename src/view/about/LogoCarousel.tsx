@@ -27,7 +27,7 @@ const LogoItem = ({ brand, hidden }: { brand: Brand; hidden?: boolean }) => (
       draggable={false}
       className={cn(
         "logo-carousel__logo",
-        brand.wide ? "h-8 md:h-10" : "h-10 md:h-12",
+        brand.wide ? "h-6 md:h-9" : "h-10 md:h-12",
       )}
     />
   </li>

@@ -54,13 +54,13 @@ const Creative = () => {
 
         {/* RIGHT COLUMN: Typography Layout (Based on Reference Image) */}
         <div className="w-full lg:w-2/3 lg:ml-3 flex flex-col relative">
-          <div className="z-50 text-accent-color font-mono text-sm mb-6 font-bold tracking-widest">
+          <div className="z-50 text-accent-color font-mono text-sm mb-4 lg:mb-6 font-bold tracking-widest">
             {`A little about me :)`}
           </div>
 
           {/* Main Large Typography */}
 
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-wider mb-12 z-99">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-9 lg:leading-tight lg:tracking-wider mb-8 z-99">
             A <span className="text-accent-color">Creative</span> who turns{" "}
             <span className="text-accent-color">
               ideas into real solutions.
