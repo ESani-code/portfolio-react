@@ -1,76 +1,95 @@
 /*
  * Geometry for the preloader's bridge illustration, in SVG user units.
  *
- * A shallow stone bridge with three arches (larger in the middle), flared
- * ends and small posts on the deck. Below DECK_LINE it is built from
- * bricks; above it, deck slices are lowered in pairs from both ends until
- * they meet at the centre. Each piece also gets a box, so the scene can
- * draw it as its own small layer that the compositor animates.
+ * A classic stone viaduct: three equal semicircular arches on square
+ * piers (each with a plinth at the waterline), vertical ends, a flat deck
+ * with an overhanging slab, and a balustrade of posts and balusters on
+ * top. Below DECK_LINE it is built from bricks; above it, deck slices are
+ * lowered in pairs from both ends until they meet at the centre; then the
+ * railing pops up. Each piece also gets a box, so the scene can draw it as
+ * its own small layer that the compositor animates.
  */
 
-export const VIEWBOX = { x: -80, y: 120, width: 1360, height: 300 } as const;
+/** Cropped close around the bridge, so it stays large on narrow screens. */
+export const VIEWBOX = { x: 120, y: 120, width: 960, height: 300 } as const;
 export const WATER_Y = 340;
 
-const LEFT_TIP = 30;
-const RIGHT_TIP = 1170;
-const TIP_Y = 262;
-/** Control point height of the deck's quadratic curve. */
-const CREST_CONTROL_Y = 100;
-export const CENTER_X = (LEFT_TIP + RIGHT_TIP) / 2;
+/** Arches and piers, left to right. Everything else is derived from these. */
+const ARCH_RADIUS = 66;
+const PIER_WIDTH = 44;
+const END_PIER_WIDTH = 40;
+/** Where the arches spring from the piers. */
+const SPRING_Y = 244;
+/** The wider footing at the bottom of every pier. */
+const PLINTH = { height: 14, out: 4 };
+const PLINTH_TOP = WATER_Y - PLINTH.height;
+/** Top of the masonry under the deck slab. */
+const BODY_TOP = 162;
+/** The deck slab, overhanging the masonry on both ends. */
+const SLAB = { height: 10, overhang: 6 };
+const DECK_TOP = BODY_TOP - SLAB.height;
 
-/** Where the brickwork stops and the deck slices take over. */
-export const DECK_LINE = TIP_Y;
+const CENTER_X = 600;
+const BRIDGE_WIDTH = 3 * ARCH_RADIUS * 2 + 2 * PIER_WIDTH + 2 * END_PIER_WIDTH;
+const LEFT = CENTER_X - BRIDGE_WIDTH / 2;
+const RIGHT = CENTER_X + BRIDGE_WIDTH / 2;
 
-/** Height of the deck's top edge at `x` (the quadratic curve, solved for y). */
-export const deckY = (x: number) => {
-  const t = (x - LEFT_TIP) / (RIGHT_TIP - LEFT_TIP);
-  return TIP_Y - 2 * (TIP_Y - CREST_CONTROL_Y) * t * (1 - t);
-};
+/** Pier spans [x0, x1], left to right. */
+const PIERS = (() => {
+  const widths = [END_PIER_WIDTH, PIER_WIDTH, PIER_WIDTH, END_PIER_WIDTH];
+  let x = LEFT;
+  return widths.map((width) => {
+    const pier = { x0: x, x1: x + width };
+    x += width + ARCH_RADIUS * 2;
+    return pier;
+  });
+})();
 
-/** Slope angle of the deck at `x`, in degrees, for tilting the posts. */
-const deckAngle = (x: number) => {
-  const span = RIGHT_TIP - LEFT_TIP;
-  const t = (x - LEFT_TIP) / span;
-  const slope = (-2 * (TIP_Y - CREST_CONTROL_Y) * (1 - 2 * t)) / span;
-  return (Math.atan(slope) * 180) / Math.PI;
-};
+/** The arch openings between neighbouring piers. */
+const ARCHES = PIERS.slice(1).map((pier, i) => ({
+  left: PIERS[i].x1,
+  right: pier.x0,
+  cx: (PIERS[i].x1 + pier.x0) / 2,
+}));
 
-/** The three arch openings: centre, half-width and rise, springing at y=300. */
-const SPRING_Y = 300;
-const ARCHES = [
-  { cx: 312.5, rx: 97.5, ry: 62 },
-  { cx: CENTER_X, rx: 130, ry: 90 },
-  { cx: 887.5, rx: 97.5, ry: 62 },
-];
+/** Where the brickwork stops and the deck slices take over (below the crowns). */
+export const DECK_LINE = 220;
 
-/** The full silhouette: deck, three arches, piers and flared ends. */
+/** The silhouette: slab, masonry, three arches and the pier plinths. */
 export const BRIDGE_PATH = [
-  `M${LEFT_TIP},${TIP_Y}`,
-  `Q${CENTER_X},${CREST_CONTROL_Y} ${RIGHT_TIP},${TIP_Y}`,
-  `Q1060,272 1045,${WATER_Y}`,
-  ...[...ARCHES].reverse().map(({ cx, rx, ry }) => {
-    const [r, l] = [cx + rx, cx - rx];
-    return `L${r},${WATER_Y} L${r},${SPRING_Y} A${rx},${ry} 0 0 0 ${l},${SPRING_Y} L${l},${WATER_Y}`;
-  }),
-  `L155,${WATER_Y} Q140,272 ${LEFT_TIP},${TIP_Y} Z`,
+  `M${LEFT - SLAB.overhang},${DECK_TOP}`,
+  `H${RIGHT + SLAB.overhang} V${BODY_TOP} H${RIGHT}`,
+  `V${PLINTH_TOP} H${RIGHT + PLINTH.out} V${WATER_Y}`,
+  ...[...ARCHES]
+    .reverse()
+    .map(
+      ({ left, right }) =>
+        `H${right - PLINTH.out} V${PLINTH_TOP} H${right} V${SPRING_Y}` +
+        ` A${ARCH_RADIUS},${ARCH_RADIUS} 0 0 0 ${left},${SPRING_Y}` +
+        ` V${PLINTH_TOP} H${left + PLINTH.out} V${WATER_Y}`,
+    ),
+  `H${LEFT - PLINTH.out} V${PLINTH_TOP} H${LEFT} V${BODY_TOP}`,
+  `H${LEFT - SLAB.overhang} Z`,
 ].join(" ");
 
 /**
- * Riverbanks (the pathway to the bridge), running far off screen. Their
- * inner edge follows the bridge's flared ends, so it springs from the bank.
+ * The banks (the pathway to the bridge), running far off screen. Their top
+ * is level with the deck, so the road runs straight across from one bank
+ * to the other; they meet the bridge at its end piers.
  */
+const BANK_Y = DECK_TOP;
 export const BANKS = {
-  left: `M-3000,${TIP_Y} L${LEFT_TIP},${TIP_Y} Q140,272 155,${WATER_Y} L-3000,${WATER_Y} Z`,
-  right: `M4200,${TIP_Y} L${RIGHT_TIP},${TIP_Y} Q1060,272 1045,${WATER_Y} L4200,${WATER_Y} Z`,
+  left: `M-3000,${BANK_Y} H${LEFT} V${WATER_Y} H-3000 Z`,
+  right: `M4200,${BANK_Y} H${RIGHT} V${WATER_Y} H4200 Z`,
 };
 
 /** True if (x, y) is inside an arch opening. */
 const inOpening = (x: number, y: number) =>
-  ARCHES.some(({ cx, rx, ry }) =>
-    y >= SPRING_Y
-      ? Math.abs(x - cx) < rx
-      : ((x - cx) / rx) ** 2 + ((y - SPRING_Y) / ry) ** 2 < 1,
-  );
+  ARCHES.some(({ cx }) => {
+    if (y >= PLINTH_TOP) return Math.abs(x - cx) < ARCH_RADIUS - PLINTH.out;
+    if (y >= SPRING_Y) return Math.abs(x - cx) < ARCH_RADIUS;
+    return Math.hypot(x - cx, y - SPRING_Y) < ARCH_RADIUS;
+  });
 
 /** A rectangle in scene units. */
 export type Box = { x: number; y: number; width: number; height: number };
@@ -92,7 +111,7 @@ export const unitsToCqh = (units: number) =>
   `${(units / VIEWBOX.height) * 100}cqh`;
 
 const BRICK = { width: 14, height: 5.2, gap: 1.6 };
-const BRICK_SPAN = { from: 130, to: 1070 };
+const BRICK_SPAN = { from: LEFT - PLINTH.out, to: RIGHT + PLINTH.out };
 
 /**
  * The running bond as a repeating tile, used for the whole bridge (piers
@@ -154,13 +173,19 @@ export const BRICK_RUNS = (() => {
   return runs;
 })();
 
+/** The solid deck slab, drawn over the brickwork inside the deck slices. */
+export const DECK_SLAB: Box = {
+  x: LEFT - SLAB.overhang,
+  y: DECK_TOP,
+  width: BRIDGE_WIDTH + SLAB.overhang * 2,
+  height: SLAB.height,
+};
+
 /** Deck slices: vertical strips of the silhouette above the brickwork. */
 const SLICE_COUNT = 12;
-const SLICE_WIDTH = (RIGHT_TIP - LEFT_TIP) / SLICE_COUNT;
-const DECK_TOP = deckY(CENTER_X) - 4;
+const SLICE_WIDTH = DECK_SLAB.width / SLICE_COUNT;
 export const SLICES = Array.from({ length: SLICE_COUNT }, (_, i) => {
-  const x = LEFT_TIP + i * SLICE_WIDTH;
-  const center = x + SLICE_WIDTH / 2;
+  const x = DECK_SLAB.x + i * SLICE_WIDTH;
   return {
     // Overlaps its neighbours (and the brickwork) a little to hide seams
     box: {
@@ -170,27 +195,107 @@ export const SLICES = Array.from({ length: SLICE_COUNT }, (_, i) => {
       height: DECK_LINE + 1 - DECK_TOP,
     },
     /** Where the crane cable's hook meets the slice. */
-    anchor: { x: center, y: deckY(center) },
+    anchor: { x: x + SLICE_WIDTH / 2, y: DECK_TOP },
     /** Pairs are lowered from both ends inwards: 0 for the ends, 5 for the centre. */
     pair: Math.min(i, SLICE_COUNT - 1 - i),
   };
 });
 
-/** Small posts on the deck, tilted to follow its curve. */
-export const POSTS = [270, 480, 720, 930].map((x) => {
-  const y = deckY(x);
+/**
+ * The balustrade on the deck: evenly spaced posts with caps, and between
+ * each pair a bay of balusters under a top rail. `rank` counts from the
+ * ends (0) to the centre, so the railing can pop up outer pieces first.
+ */
+const POST = { count: 9, width: 10, height: 22, cap: { width: 14, height: 4 } };
+const RAIL = { height: 18, thickness: 4 };
+const BALUSTER = { width: 3, pitch: 8 };
+
+const rect = ({ x, y, width, height }: Box) =>
+  `M${x},${y} h${width} v${height} h${-width} Z`;
+
+const postXs = Array.from({ length: POST.count }, (_, i) => {
+  const first = DECK_SLAB.x + POST.cap.width / 2;
+  const last = DECK_SLAB.x + DECK_SLAB.width - POST.cap.width / 2;
+  return first + ((last - first) * i) / (POST.count - 1);
+});
+const centerRank = (i: number, count: number) =>
+  (count - 1) / 2 - Math.abs(i - (count - 1) / 2);
+
+const posts = postXs.map((x, i) => {
+  const top = DECK_TOP - POST.height;
   return {
-    x,
-    y,
-    angle: deckAngle(x),
-    box: { x: x - 12, y: y - 24, width: 24, height: 28 },
+    rank: centerRank(i, POST.count),
+    shapes: [
+      { x: x - POST.width / 2, y: top, width: POST.width, height: POST.height },
+      {
+        x: x - POST.cap.width / 2,
+        y: top - POST.cap.height,
+        width: POST.cap.width,
+        height: POST.cap.height,
+      },
+    ],
+    box: {
+      x: x - POST.cap.width / 2,
+      y: top - POST.cap.height,
+      width: POST.cap.width,
+      height: POST.height + POST.cap.height + 1,
+    },
   };
 });
 
+const bays = postXs.slice(1).map((right, i) => {
+  const from = postXs[i] + POST.width / 2;
+  const to = right - POST.width / 2;
+  const top = DECK_TOP - RAIL.height;
+  const count = Math.floor((to - from) / BALUSTER.pitch);
+  const spacing = (to - from) / count;
+  return {
+    rank: centerRank(i, POST.count - 1),
+    shapes: [
+      { x: from, y: top, width: to - from, height: RAIL.thickness },
+      ...Array.from({ length: count }, (_, b) => ({
+        x: from + spacing * (b + 0.5) - BALUSTER.width / 2,
+        y: top,
+        width: BALUSTER.width,
+        height: RAIL.height,
+      })),
+    ],
+    box: {
+      x: from - 0.5,
+      y: top,
+      width: to - from + 1,
+      height: RAIL.height + 1,
+    },
+  };
+});
+
+export const RAILING = {
+  pieces: [
+    ...posts.map((post) => ({
+      ...post,
+      path: post.shapes.map(rect).join(" "),
+    })),
+    ...bays.map((bay) => ({ ...bay, path: bay.shapes.map(rect).join(" ") })),
+  ].map(({ rank, box, path }) => ({ rank, box, path })),
+  /** The whole railing as one path (for the reflection). */
+  path: [...posts, ...bays].flatMap((p) => p.shapes.map(rect)).join(" "),
+  maxRank: (POST.count - 1) / 2,
+};
+
 /** Layer boxes for the banks and the reflection (wide enough for 4K). */
 export const BANK_BOXES = {
-  left: { x: -2400, y: TIP_Y, width: 2560, height: WATER_Y - TIP_Y },
-  right: { x: 1040, y: TIP_Y, width: 2560, height: WATER_Y - TIP_Y },
+  left: {
+    x: -2400,
+    y: BANK_Y,
+    width: LEFT + 2400 + 1,
+    height: WATER_Y - BANK_Y,
+  },
+  right: {
+    x: RIGHT - 1,
+    y: BANK_Y,
+    width: 2560,
+    height: WATER_Y - BANK_Y,
+  },
 };
 export const REFLECTION_DEPTH = 76;
 export const REFLECTION_BOX = {
@@ -202,11 +307,11 @@ export const REFLECTION_BOX = {
 
 /** Short ripple strokes on the water. */
 export const RIPPLES = [
-  [120, 362],
+  [180, 362],
   [520, 378],
   [900, 366],
-  [300, 394],
-  [1080, 390],
+  [330, 394],
+  [990, 390],
 ].map(([x, y]) => ({ x, y: y - 1, width: 70, height: 2 }));
 
 /** Positions in percent of the scene element (for HTML elements). */
@@ -215,8 +320,9 @@ export const topPercent = (y: number) =>
 export const leftPercent = (x: number) =>
   ((x - VIEWBOX.x) / VIEWBOX.width) * 100;
 
-/** Bridge ends in percent of the scene box, for placing the mode icons. */
+/** Where the mode icons stand: on each bank, a little out from the bridge. */
+const ICON_OFFSET = 80;
 export const ANCHORS = {
-  left: { left: leftPercent(LEFT_TIP - 10), top: topPercent(TIP_Y) },
-  right: { left: leftPercent(RIGHT_TIP + 10), top: topPercent(TIP_Y) },
+  left: { left: leftPercent(LEFT - ICON_OFFSET), top: topPercent(BANK_Y) },
+  right: { left: leftPercent(RIGHT + ICON_OFFSET), top: topPercent(BANK_Y) },
 };

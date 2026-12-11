@@ -5,7 +5,8 @@ import {
   BRICK_RUNS,
   BRICK_TILE,
   BRIDGE_PATH,
-  POSTS,
+  DECK_SLAB,
+  RAILING,
   REFLECTION_BOX,
   RIPPLES,
   SLICES,
@@ -100,7 +101,7 @@ const Brickwork = ({ id }: { id: string }) => (
 /**
  * The bridge illustration, played on the shared TIMELINE: the banks slide
  * in, brick courses rise into piers, deck slices are lowered on crane
- * cables from both ends, posts pop up and a reflection settles in.
+ * cables from both ends, the railing pops up and a reflection settles in.
  * Everything is scheduled at mount, so nothing re-renders while it plays.
  *
  * Its parent is a size container: drop distances use cqh / cqw, so they
@@ -144,6 +145,7 @@ const BridgeScene = () => {
           <path d={BANKS.left} />
           <path d={BANKS.right} />
           <path d={BRIDGE_PATH} />
+          <path d={RAILING.path} />
         </g>
         <rect {...REFLECTION_BOX} fill={`url(#${fadeId})`} />
       </Layer>
@@ -180,7 +182,7 @@ const BridgeScene = () => {
 
       {/* Deck slices, lowered in pairs from both ends to the centre. They
           are filled with the same brick bond as the piers, so the whole
-          bridge reads as one piece of masonry. */}
+          bridge reads as one piece of masonry, under a solid deck slab. */}
       {SLICES.map((slice, i) => (
         <Layer
           key={slice.box.x}
@@ -191,6 +193,7 @@ const BridgeScene = () => {
           })}
         >
           <Brickwork id={`${brickId}-slice-${i}`} />
+          <rect {...DECK_SLAB} />
         </Layer>
       ))}
 
@@ -231,21 +234,15 @@ const BridgeScene = () => {
         </div>
       ))}
 
-      {/* Posts pop up once the deck closes, outer pair first */}
-      {POSTS.map((post, i) => (
+      {/* The railing pops up once the deck closes, from the ends inwards */}
+      {RAILING.pieces.map((piece) => (
         <Layer
-          key={post.x}
-          box={post.box}
+          key={`${piece.box.x},${piece.box.width}`}
+          box={piece.box}
           className="pl-anim pl-pop"
-          style={timing(complete + (1.5 - Math.abs(i - 1.5)) * 0.08, 0.35)}
+          style={timing(complete + piece.rank * 0.06, 0.35)}
         >
-          <rect
-            x={post.x - 7}
-            y={post.y - 15}
-            width={14}
-            height={17}
-            transform={`rotate(${post.angle} ${post.x} ${post.y})`}
-          />
+          <path d={piece.path} />
         </Layer>
       ))}
 

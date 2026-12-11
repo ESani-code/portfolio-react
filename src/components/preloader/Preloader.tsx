@@ -140,7 +140,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
           </div>
 
           {/* A size container, so the scene's drops scale with it (cqw / cqh) */}
-          <div className="relative aspect-[1360/300] w-[min(96vw,150vh,80rem)] shrink-0 [container-type:size]">
+          <div className="relative aspect-[960/300] w-[min(96vw,106vh,64rem)] shrink-0 [container-type:size]">
             <BridgeScene />
             <ModeBeacon
               label="Creative mode"

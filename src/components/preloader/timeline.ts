@@ -8,7 +8,7 @@
  *   0.9  the piers are laid, brick course by brick course
  *   2.4  deck slices are lowered from both ends
  *   3.5  the headline fades out
- *   3.9  the bridge closes; posts pop, the logo takes the headline's place
+ *   3.9  the bridge closes; the railing pops, the logo takes the headline's place
  *   5.1  the panel lifts away, gone by 6.0
  */
 export const TIMELINE = {
