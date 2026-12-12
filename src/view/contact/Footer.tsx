@@ -107,7 +107,7 @@ const Footer = ({ eyebrow, headline, blurb, links, wordmark }: FooterProps) => {
                       {label}
                     </span>
                   </span>
-                  <i className="bi bi-arrow-up-right relative text-xl md:text-2xl transition-transform duration-500 group-hover:rotate-45" />
+                  <i className="bi bi-arrow-up-right relative text-xl pr-4 md:text-2xl transition-transform duration-500 group-hover:rotate-45" />
                 </a>
               </motion.li>
             ))}
