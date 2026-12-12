@@ -91,7 +91,7 @@ export const motionDesigns: motionDesigType[] = [
     rowSpan: "1",
     hoverRotate: "rotate-3",
     thumbnail:
-      "https://res.cloudinary.com/don03rsnm/image/upload/v1796826480/vlcsnap-2026-12-09-15h27m37s412_igtgcb.jpg",
+      "https://res.cloudinary.com/don03rsnm/image/upload/v1797088436/vlcsnap-2026-12-12-16h13m29s471_unnjkx.jpg",
     alt: "VROX Business Ad",
   },
   {
