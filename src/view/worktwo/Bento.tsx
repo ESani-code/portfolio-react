@@ -74,12 +74,12 @@ export const Bento = () => {
               key={index}
               to={href}
               label="WORKS"
-              className={`group overflow-hidden ${COL_SPAN[colSpan]} ${ROW_SPAN[rowSpan]} ${HOVER_ROTATE[hoverRotate]} min-h-64 sm:min-h-72 h-full w-full md:hover:scale-105 hover:shadow-[-6px_6px_32px_8px_rgba(192,192,192,0.2)] transition-all duration-200 ease-in-out relative bg-sidebar rounded-xl flex flex-col items-center justify-between px-3 py-6`}
+              className={`group overflow-hidden ${COL_SPAN[colSpan]} ${ROW_SPAN[rowSpan]} ${HOVER_ROTATE[hoverRotate]} min-h-64 sm:min-h-72 h-full w-full md:hover:scale-102 hover:shadow-[-6px_6px_32px_8px_rgba(192,192,192,0.2)] transition-all duration-200 ease-in-out relative bg-sidebar rounded-xl flex flex-col items-center justify-between px-3 py-6`}
             >
               {/* 1. Full Cover Background Image */}
               {thumbnail && (
                 <img
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   src={cloudinary(thumbnail, "f_auto,q_auto,w_900,c_limit")}
                   alt={alt || title}
                   loading="lazy"
